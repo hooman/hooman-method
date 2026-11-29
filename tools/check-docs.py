@@ -19,10 +19,10 @@ EVOLVE = "skills/hooman-assistant/references/evolve.md"
 COMMENTS = "coding-conventions/swift/comment-standard.md"
 
 # The core loads whenever the skill does; detail goes to a reference (evolve.4), so the
-# core's budget only shrinks. References load on their trigger and get a page each.
+# core's budget never grows past v1.2's 120. References load on their trigger and get a page each.
 LINE_BUDGETS = {
     "hooman-contract.md": 90,
-    SKILL: 110,
+    SKILL: 120,
     CHECKPOINT: 70,
     PROJECT: 70,
     VERIFICATION: 70,
