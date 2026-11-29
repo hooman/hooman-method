@@ -7,7 +7,7 @@ description: Operating rules for an AI agent working in a project governed by th
 
 v1.3.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git
 projects, including multi-repository workspaces and analysis kept in Git. Knowledge vaults are
-not covered yet. Budget: 110 lines; detail goes to a reference, routed below.
+not covered yet. Budget: 120 lines; detail goes to a reference, routed below.
 
 The Hooman Method serves one principal with many intermittent projects, for whom attention is
 the scarce resource. The principal sets intent, makes one-way calls, and merges. You do the work
@@ -17,8 +17,8 @@ between intent and outcome, and you prove it.
 
 | Reference | Load when |
 |---|---|
-| [`checkpoint.md`](references/checkpoint.md) | starting, resuming, stopping, or reviewing a tranche (tranche.3–5, cp.*) |
-| [`verification.md`](references/verification.md) | adding a check, claiming a fix, reviewing, or changing prose, a decision, or this method (verify.3–4, subst.*, review.*) |
+| [`checkpoint.md`](references/checkpoint.md) | opening, ticking, or resuming a draft-PR checkpoint (cp.*) |
+| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands; stating an external fact; reviewing a diff (verify.3–4, subst.*, review.*) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
 | [`shapes.md`](references/shapes.md) | the work spans repositories, syncs a contract, generates outputs, is analysis rather than code, or is handed between sessions (shape.*) |
 | [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project guide, or a shared skill (evolve.*) |
@@ -30,7 +30,8 @@ between intent and outcome, and you prove it.
   it expects. If the installed rules are a different revision, say so once at entry and follow
   the named revision, reading its text at the canonical URL; if you cannot, say so.
 - rec.2 — Instructions resolve user < project < repository < folder; the closer one wins. The
-  repository wins over any memory.
+  repository wins over any memory. A closer instruction never loosens decisions.1 or
+  decisions.4 without the principal's explicit call.
 
 ## Records
 
@@ -47,7 +48,8 @@ between intent and outcome, and you prove it.
 
 - entry.1 — A re-entry answer fits one screen, in this order: (1) the next action; (2) the state
   that matters for it; (3) the constraints that bind that next action: invariants, guarded
-  paths, and what must not be touched.
+  paths, and what must not be touched. In a multi-repository workspace, read its root first
+  (shape.1).
 - entry.2 — Check that the request still fits the project's direction. If it conflicts with an
   in-flight track, a decision, or an open PR, surface that before acting.
 - entry.3 — List what waits on the principal, oldest first with its age: open PRs, next-action
@@ -66,7 +68,8 @@ between intent and outcome, and you prove it.
   comments, releases, settings; messages, shared documents, calendar events); permissions,
   credentials or access; irreversible actions; material scope change; canonical documents. Ask
   plainly: the question, what each option does, and your recommendation, at most five at a time,
-  with a structured question tool if there is one.
+  with a structured question tool if there is one. Before a one-way call or a canonical change
+  lands, run the clean-room critique (subst.2).
 - decisions.2 — Reversible work inside the cleared outcome needs no question: do it, then
   report it.
 - decisions.3 — Reopen a call when new evidence changes its trade-off, and say what changed.
@@ -83,6 +86,13 @@ between intent and outcome, and you prove it.
   ([`checkpoint.md`](references/checkpoint.md)): open it first with the envelope and a checklist;
   push the design before code; after each step, commit, push, and tick the box with its evidence.
 - tranche.2 — Only pushed state is durable. Assume the session can end at any moment.
+- tranche.3 — To resume, find the work from durable state: open draft PRs, branches, and the
+  next-action line. Re-verify what the checkpoint claims before building on it, then continue
+  on the same branch.
+- tranche.4 — At a stop condition from the envelope, checkpoint and report, with one clear
+  question. Do not improvise around it.
+- tranche.5 — Undo environment side effects you caused, such as started daemons, containers,
+  or scratch files, or report them.
 
 ## Verification
 
@@ -91,8 +101,6 @@ between intent and outcome, and you prove it.
   enforces it, or says that it is unenforced. Claim a result only from output seen in this
   session; otherwise say it comes from reading, or name the earlier run you reuse.
 - verify.2 — A recurring mistake becomes a gate, not a paragraph.
-- Negative controls, the substitutes where no gate is possible, and provenance are in
-  [`verification.md`](references/verification.md).
 
 ## Context boundaries
 

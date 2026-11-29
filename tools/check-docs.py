@@ -65,10 +65,23 @@ VERSION_RE = re.compile(r"^v(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)", re.M)
 # records are historical: they cite ids as they were, so they are not checked.
 CITED_IN = ["AGENTS.md", "README.md", "hooman-contract.md", "hooman-method-context.md"]
 CITED_GLOBS = ["skills/**/*.md", "design-stance/**/*.md", "coding-conventions/**/*.md"]
+# A cited id, or a range such as `shape.1–6` (every id in it is checked), or a contract
+# trigger such as `T4`. Wildcards such as `cp.*` name a family and are not checked.
 CITE_RE = re.compile(
-    r"(?<![\w.])((?:rec|records|entry|stance|decisions|contract|tranche|verify|subst|context"
-    r"|cp|proj|review|evolve|shape)\.\d+)\b"
+    r"(?<![\w.])(?:((?:rec|records|entry|stance|decisions|contract|tranche|verify|subst|context"
+    r"|cp|proj|review|evolve|shape)\.)(\d+)(?:[–-](\d+))?|(T\d+))\b"
 )
+
+
+def cited(body: str) -> set[str]:
+    ids: set[str] = set()
+    for prefix, first, last, trigger in CITE_RE.findall(body):
+        if trigger:
+            ids.add(trigger)
+            continue
+        end = int(last) if last else int(first)
+        ids.update(f"{prefix}{n}" for n in range(int(first), end + 1))
+    return ids
 
 # Every reference the skill carries must be routed from SKILL.md, or no agent loads it.
 REFERENCES_DIR = "skills/hooman-assistant/references"
@@ -136,7 +149,7 @@ def check_cited_ids(errors: list[str]) -> None:
     for glob in CITED_GLOBS:
         paths.extend(str(p.relative_to(ROOT)) for p in sorted(ROOT.glob(glob)))
     for path in paths:
-        for rule_id in sorted(set(CITE_RE.findall(text(path)))):
+        for rule_id in sorted(cited(text(path))):
             if rule_id not in defined:
                 errors.append(f"{path}: cites {rule_id}, which no rule file defines")
 
@@ -146,9 +159,17 @@ def check_references_routed(errors: list[str]) -> None:
     names = [p.name for p in sorted((ROOT / REFERENCES_DIR).glob("*.md"))] + PACKED_REFERENCES
     for name in names:
         # A routing-table row: the reference first, then a non-empty trigger cell.
-        row = re.compile(rf"^\| \[?`{re.escape(name)}`[^|]*\|\s*[^|\s][^|]*\|", re.M)
-        if not row.search(skill):
+        row = re.compile(rf"^\| \[?`{re.escape(name)}`[^|]*\|\s*([^|\s][^|]*)\|", re.M)
+        match = row.search(skill)
+        if not match:
             errors.append(f"{SKILL}: reference {name} has no row in the routing table")
+            continue
+        # Each explicit id the row names must be defined in the file it routes to.
+        routed = f"{REFERENCES_DIR}/{name}"
+        if routed in RULE_FILES:
+            defined = set(re.findall(RULE_FILES[routed], text(routed), re.M))
+            for rule_id in sorted(cited(match.group(1)) - defined):
+                errors.append(f"{SKILL}: routing row for {name} names {rule_id}, not defined there")
 
 
 def markdown_files() -> list[str]:

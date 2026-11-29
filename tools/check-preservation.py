@@ -8,10 +8,22 @@ lost must match a row in the change's preservation ledger: deleted or edited, wi
 
 Paragraphs are joined before splitting, because the documents are hard-wrapped and a moved
 line that re-wraps would otherwise look lost. Headings, table rules, code fences and blank
-lines are not counted.
+lines are not counted, and neither are revision stamps (`vX.Y.Z (YYYY-MM-DD) ...`), which every
+release changes. A sentence from another document does not count as kept merely because the
+README quotes it.
+
+A sentence that left the skill's core (`SKILL.md`) but survives in a reference is reported as
+DEMOTED: it is kept, but loads less often, which a ledger must also justify.
+
+With --ledger FILE, each non-blank line of FILE is text that marks an accounted-for sentence
+(lost or demoted) when it occurs in it; the exit status is then 1 only for sentences no line
+accounts for. Without it, every lost sentence fails.
+
+Limits: it sees removals and demotions only. A sentence added next to a rule can still weaken
+it, so a review of the diff's additions stays necessary.
 
 Usage:
-    tools/check-preservation.py BASE [--head REV]
+    tools/check-preservation.py BASE [--head REV] [--ledger FILE]
 
 BASE and REV are git revisions. Without --head, the working tree is compared. Read-only: it
 runs `git ls-tree` and `git show` and writes nothing. Exit 0 when nothing is lost, 1 when
@@ -38,11 +50,15 @@ DOCUMENTS = (
     "README.md",
     "hooman-contract.md",
     "hooman-method-context.md",
+    "roadmap/*.md",
     "skills/*.md",
     "design-stance/*.md",
     "coding-conventions/*.md",
 )
 
+CORE = "skills/hooman-assistant/SKILL.md"
+QUOTING = {"README.md"}
+STAMP = re.compile(r"^v\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)")
 SKIP_LINE = re.compile(r"^\s*(#|```|\|?\s*:?-{3,}|$)")
 SENTENCE_END = re.compile(r"(?<=[.;!?])\s+(?=[A-Z`*(\"“])")
 ITEM_START = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
@@ -91,7 +107,7 @@ def sentences(text: str) -> list[str]:
         joined = ITEM_START.sub("", joined)
         for part in SENTENCE_END.split(joined):
             norm = " ".join(part.split())
-            if len(norm) >= 12:
+            if len(norm) >= 12 and not STAMP.match(norm):
                 found.append(norm)
     return found
 
@@ -100,6 +116,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("base", help="the base revision, e.g. origin/main")
     parser.add_argument("--head", help="compare this committed revision instead of the tree")
+    parser.add_argument("--ledger", type=Path, help="lines that account for lost sentences")
     args = parser.parse_args()
     try:
         before = files_at(args.base)
@@ -108,17 +125,37 @@ def main() -> int:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
 
-    kept = " ".join(" ".join(text.split()) for text in after.values())
-    lost = [
-        (path, sentence)
-        for path, text in before.items()
-        for sentence in sentences(text)
-        if sentence not in kept
-    ]
-    for path, sentence in lost:
-        print(f"LOST {path}: {sentence}")
-    print(f"{len(lost)} sentence(s) lost across {len(before)} document(s) at {args.base}")
-    return 1 if lost else 0
+    def flat(paths) -> str:
+        return " ".join(" ".join(after[p].split()) for p in paths)
+
+    everywhere = flat(after)
+    unquoted = flat(p for p in after if p not in QUOTING)
+    core_now = flat(p for p in after if p == CORE)
+    found: list[tuple[str, str, str]] = []
+    for path, text in before.items():
+        corpus = everywhere if path in QUOTING else unquoted
+        for sentence in sentences(text):
+            if sentence not in corpus:
+                found.append(("LOST", path, sentence))
+            elif path == CORE and sentence not in core_now:
+                found.append(("DEMOTED", path, sentence))
+
+    ledger = []
+    if args.ledger:
+        ledger = [line.strip() for line in args.ledger.read_text(encoding="utf-8").splitlines()]
+        ledger = [line for line in ledger if line]
+    open_items = 0
+    for kind, path, sentence in found:
+        accounted = any(entry in sentence for entry in ledger)
+        open_items += not accounted
+        mark = " (ledger)" if accounted else ""
+        print(f"{kind}{mark} {path}: {sentence}")
+    lost = sum(kind == "LOST" for kind, _, _ in found)
+    print(
+        f"{lost} lost, {len(found) - lost} demoted across {len(before)} document(s) at "
+        f"{args.base}; {open_items} not in a ledger"
+    )
+    return 1 if open_items else 0
 
 
 if __name__ == "__main__":

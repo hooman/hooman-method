@@ -32,11 +32,13 @@ subst.1–5, review.1–2).
 
 ## Review
 
-Adopted at the principal's request, 2026-11-29, from the evaluation of tw93's Waza `check` skill.
+From the evaluation of tw93's Waza `check` skill, adopted by the principal's override of T4
+(pending in the v1.3.0 PR, 2026-11-29).
 
 - review.1 — One outcome gets at most three review-and-fix rounds. From the second, review only
   the new diff and the re-checks it needs, and never report a finding twice. A third round that
-  still finds new problems stops the patching: question the approach, and ask (tranche.4).
+  still finds new problems stops the patching: question the approach, and ask (tranche.4, in
+  the core).
 - review.2 — A finding names the file and line, the input or state that triggers it, and why
   existing guards do not catch it; without these, drop it or mark it advisory. A clean review
   that states what it covered is a complete result; never pad one.

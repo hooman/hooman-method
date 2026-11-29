@@ -4,14 +4,16 @@ v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when changin
 splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.1–5).
 
 The method stays general until practice shows a scenario needs its own rules. These rules keep
-it small while it grows. Adopted at the principal's request, 2026-11-29; evolve.2–4 come from
-the evaluation of tw93's Waza `think` and `health` skills (MIT, revision unverified).
+it small while it grows. Adopted by the principal's override of T4 (pending in the v1.3.0 PR,
+2026-11-29); evolve.2–4 come from the evaluation of tw93's Waza `think` and `health` skills
+(MIT, revision unverified).
 
 ## Rules
 
 - evolve.1 — A rule enters from recorded friction: name the event and its date. Without one,
-  write "adopted at the principal's request" with the date. A rule nobody can trace is a
-  candidate for deletion.
+  it goes to a findings line (T4), unless the principal overrides T4 out loud; record that
+  override as a dated decision, and cite it. A rule nobody can trace is a candidate for
+  deletion.
 - evolve.2 — When distilling one project's lessons into the method or a shared skill, promote
   only reusable workflow constraints. Project commands, paths, release checklists, safety
   boundaries, and private context stay in the project.
