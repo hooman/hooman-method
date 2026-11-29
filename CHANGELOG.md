@@ -10,12 +10,11 @@ workflow requires an entry headed `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [1.3.0] - 2026-11-29
 
-One skill, with its detail in references the core routes to by trigger, and rules that carry the method beyond a single code repository. The scenarios come from the principal's other projects, observed 2026-11-29. Several rules come from evaluating tw93's Waza skills (MIT, revision unverified), installed only for that evaluation. Apart from verify.1, the new rules and the preservation tool have no recorded friction: they rest on the principal's override of T4 and T5, asked for in the release PR.
+One skill, with its detail in references the core routes to by trigger, rules for how the method changes, and gates that keep a split honest. Several rules come from evaluating tw93's Waza skills (MIT, revision unverified), installed only for that evaluation. evolve.* and the preservation tool have no recorded friction and rest on the principal's override of T4 and T5 (2026-11-29). Rules for work beyond one code repository, and review rules, went to findings lines until a pilot produces friction.
 
 ### Added
 - **A routing table in `SKILL.md`:** each reference, and the trigger that loads it.
-- **`references/verification.md`:** verify.3–4 and subst.1–5, moved verbatim, plus **review.1–2** (a three-round cap on review and fix; what a finding must name; a clean review is a complete result).
-- **`references/shapes.md` (shape.1–6):** multi-repository workspaces, upstream contracts, generated outputs, analysis kept in Git, hand-offs between sessions, and copies of the method in consumer projects.
+- **`references/verification.md`:** verify.3–4 and subst.1–5, moved verbatim.
 - **`references/evolve.md` (evolve.1–5):** rules enter from friction; promote only reusable workflow constraints; prune or split with a ledger and move before compressing; place each passage by when it loads; when a scenario earns its own reference or skill.
 - **`tools/check-preservation.py`:** lists every sentence of the durable documents an edit removed, and every sentence that left the core for a reference, so each can be matched to a ledger (subst.4); with `--ledger` it fails on anything unaccounted. It sees removals only, not weakening additions. The idea comes from the Waza `health` prune ledger; the code is independent.
 - **`check-docs.py` gates:** a cited rule id, range or contract trigger must be defined; each reference needs a row in the routing table, and the ids a row names must be defined in the file it routes to; the new references carry ids, budgets and the revision stamp.
@@ -24,12 +23,11 @@ One skill, with its detail in references the core routes to by trigger, and rule
 - **Moved to `references/verification.md`, verbatim:** verify.3–4 and subst.1–5. Re-entry and stop rules (entry.*, tranche.3–5) stay in the core, because the A3 cold-entry run missed the binding constraints.
 - **rec.2:** a closer instruction never loosens decisions.1 or decisions.4 without the principal's explicit call.
 - **decisions.1:** run the clean-room critique (subst.2) before a one-way call or canonical change lands.
-- **entry.1:** in a multi-repository workspace, read its root first.
 - **verify.1:** claim a result only from this session's output. Friction: on 2026-11-29 an agent reported a batch fast-forward done before it re-checked it.
 - **verify.3:** a regression test counts only once it has been seen failing on the unfixed code.
 - **subst.4:** names the ledger and the preservation tool.
-- **proj.1:** a growing guide is pruned with a ledger; a workspace root holds only what crosses its members.
-- **Scope:** Git projects, including multi-repository workspaces and analysis kept in Git. The `SKILL.md` budget stays at 120 lines; each reference has 70.
+- **proj.1:** a growing guide is pruned with a ledger (evolve.3).
+- **Budgets:** `SKILL.md` stays at 120 lines; each reference has 70.
 - **Open questions:** whose rules win in a project an employer or co-owners govern.
 
 ## [1.2.0] - 2026-11-28

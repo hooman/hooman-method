@@ -1,13 +1,13 @@
 ---
 name: hooman-assistant
-description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.3, Git projects, including multi-repository workspaces and analysis kept in Git). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
+description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.3, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
 ---
 
 # Hooman Method: agent rules
 
-v1.3.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git
-projects, including multi-repository workspaces and analysis kept in Git. Knowledge vaults are
-not covered yet. Budget: 120 lines; detail goes to a reference, routed below.
+v1.3.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
+projects. Knowledge vaults are not covered yet. Budget: 120 lines; detail goes to a reference,
+routed below.
 
 The Hooman Method serves one principal with many intermittent projects, for whom attention is
 the scarce resource. The principal sets intent, makes one-way calls, and merges. You do the work
@@ -18,9 +18,8 @@ between intent and outcome, and you prove it.
 | Reference | Load when |
 |---|---|
 | [`checkpoint.md`](references/checkpoint.md) | opening, ticking, or resuming a draft-PR checkpoint (cp.*) |
-| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands; stating an external fact; reviewing a diff (verify.3–4, subst.*, review.*) |
+| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands; stating an external fact (verify.3–4, subst.*) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
-| [`shapes.md`](references/shapes.md) | the work spans repositories, syncs a contract, generates outputs, is analysis rather than code, or is handed between sessions (shape.*) |
 | [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project guide, or a shared skill (evolve.*) |
 | `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
 
@@ -48,8 +47,7 @@ between intent and outcome, and you prove it.
 
 - entry.1 — A re-entry answer fits one screen, in this order: (1) the next action; (2) the state
   that matters for it; (3) the constraints that bind that next action: invariants, guarded
-  paths, and what must not be touched. In a multi-repository workspace, read its root first
-  (shape.1).
+  paths, and what must not be touched.
 - entry.2 — Check that the request still fits the project's direction. If it conflicts with an
   in-flight track, a decision, or an open PR, surface that before acting.
 - entry.3 — List what waits on the principal, oldest first with its age: open PRs, next-action

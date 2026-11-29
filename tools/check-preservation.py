@@ -30,7 +30,7 @@ runs `git ls-tree` and `git show` and writes nothing. Exit 0 when nothing is los
 sentences are lost, 2 on a usage or git error.
 
 The idea comes from the prune ledger and moved-line check in tw93's Waza `health` skill (MIT);
-this is an independent implementation.
+this is an independent implementation. Adopted by the principal's override of T5, 2026-11-29.
 """
 
 from __future__ import annotations

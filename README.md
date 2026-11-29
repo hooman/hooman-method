@@ -25,11 +25,9 @@ enough durable structure for the work to survive interruption, delegation, and r
   - [`references/checkpoint.md`](skills/hooman-assistant/references/checkpoint.md): the draft
     PR as checkpoint, and resuming a tranche.
   - [`references/verification.md`](skills/hooman-assistant/references/verification.md):
-    negative controls, what replaces a gate, and review.
+    negative controls, and what replaces a gate.
   - [`references/project.md`](skills/hooman-assistant/references/project.md): the minimal
     shape of a governed project.
-  - [`references/shapes.md`](skills/hooman-assistant/references/shapes.md): work beyond one
-    code repository (workspaces, contracts, generated outputs, analysis, hand-offs).
   - [`references/evolve.md`](skills/hooman-assistant/references/evolve.md): how the method and
     project guides change, prune, and split.
 - [`hooman-contract.md`](hooman-contract.md): the principal's contract with themselves. Agents

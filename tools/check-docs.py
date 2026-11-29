@@ -14,7 +14,6 @@ SKILL = "skills/hooman-assistant/SKILL.md"
 CHECKPOINT = "skills/hooman-assistant/references/checkpoint.md"
 PROJECT = "skills/hooman-assistant/references/project.md"
 VERIFICATION = "skills/hooman-assistant/references/verification.md"
-SHAPES = "skills/hooman-assistant/references/shapes.md"
 EVOLVE = "skills/hooman-assistant/references/evolve.md"
 COMMENTS = "coding-conventions/swift/comment-standard.md"
 
@@ -26,7 +25,6 @@ LINE_BUDGETS = {
     CHECKPOINT: 70,
     PROJECT: 70,
     VERIFICATION: 70,
-    SHAPES: 70,
     EVOLVE: 70,
     COMMENTS: 110,
 }
@@ -36,8 +34,7 @@ RULE_FILES = {
     "hooman-contract.md": r"\*\*(T\d+)\s+—",
     SKILL: r"^-\s+([a-z]+\.\d+)\s+—",
     CHECKPOINT: r"^-\s+((?:cp|tranche)\.\d+)\s+—",
-    VERIFICATION: r"^-\s+((?:verify|subst|review)\.\d+)\s+—",
-    SHAPES: r"^-\s+(shape\.\d+)\s+—",
+    VERIFICATION: r"^-\s+((?:verify|subst)\.\d+)\s+—",
     EVOLVE: r"^-\s+(evolve\.\d+)\s+—",
     PROJECT: r"^-\s+(proj\.\d+)\s+—",
     COMMENTS: r"^-\s+((?:cm|ca|cr)\.\d+)\s+—",
@@ -58,14 +55,14 @@ CHECKPOINT_MARKERS = [
 ]
 
 # All skill files carry the same method revision.
-VERSIONED = [SKILL, CHECKPOINT, PROJECT, VERIFICATION, SHAPES, EVOLVE]
+VERSIONED = [SKILL, CHECKPOINT, PROJECT, VERIFICATION, EVOLVE]
 VERSION_RE = re.compile(r"^v(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)", re.M)
 
 # Rule ids cited in the live documents must be defined in RULE_FILES. Audits and session
 # records are historical: they cite ids as they were, so they are not checked.
 CITED_IN = ["AGENTS.md", "README.md", "hooman-contract.md", "hooman-method-context.md"]
 CITED_GLOBS = ["skills/**/*.md", "design-stance/**/*.md", "coding-conventions/**/*.md"]
-# A cited id, or a range such as `shape.1–6` (every id in it is checked), or a contract
+# A cited id, or a range such as `subst.1–5` (every id in it is checked), or a contract
 # trigger such as `T4`. Wildcards such as `cp.*` name a family and are not checked.
 CITE_RE = re.compile(
     r"(?<![\w.])(?:((?:rec|records|entry|stance|decisions|contract|tranche|verify|subst|context"

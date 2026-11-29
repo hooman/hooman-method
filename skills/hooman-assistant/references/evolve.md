@@ -4,9 +4,9 @@ v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when changin
 splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.1–5).
 
 The method stays general until practice shows a scenario needs its own rules. These rules keep
-it small while it grows. Adopted by the principal's override of T4 (pending in the v1.3.0 PR,
-2026-11-29); evolve.2–4 come from the evaluation of tw93's Waza `think` and `health` skills
-(MIT, revision unverified).
+it small while it grows. Adopted by the principal's override of T4 and T5, 2026-11-29 (roadmap);
+evolve.2–4 come from the evaluation of tw93's Waza `think` and `health` skills (MIT, revision
+unverified).
 
 ## Rules
 

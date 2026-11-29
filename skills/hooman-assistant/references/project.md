@@ -20,7 +20,7 @@ entry.1 now asks for them.
   - where decisions, invariants, and the next action live
 
   Do not paste method rules into it; link to them. A guide that grows is pruned with a ledger
-  (evolve.3), and a workspace's root guide holds only what crosses its members (shape.1).
+  (evolve.3).
 - proj.2 — **Next-action line:** the first line of each roadmap track is the single next
   concrete action. It is the re-entry surface (records.2).
 - proj.3 — **Decision log:** numbered decisions with the reasoning and the date, recorded in the

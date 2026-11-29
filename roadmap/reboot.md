@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal reviews the v1.3.0 PR (branch `method/v1.3-references`: one skill with routed references, work-shape and evolve rules, new gates), answers its questions (first: override T4 and T5 out loud for the rules and tool without recorded friction, or send them to findings lines; then whose rules win in an employer- or co-owner-governed project), merges it, then releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.3.0` and removes the skills installed only for the 2026-11-29 evaluation. v1.2.0 is the current release (PR #11, merged 2026-11-28).
+**Next action:** the principal reviews the v1.3.0 draft PR (branch `method/v1.3-references`: one skill with routed references, evolve rules, preservation and id gates), merges it, then releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.3.0` and removes the skills installed only for the 2026-11-29 evaluation. v1.2.0 is the current release (PR #11, merged 2026-11-28).
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -36,7 +36,7 @@ Observed friction justifying this track:
 - [x] Specify tranche sizing, autonomy, recovery, and frontend neutrality.
 - [x] Decide the supporting harness's repository boundary.
 - [x] Implement and prove the first end-to-end vertical slice.
-- [ ] Pilot against a method project, a multi-repository software project, and a non-Git knowledge project. Candidates (2026-11-29): the Heddle workspace (multi-repository, upstream contract), an analysis project kept in Git (a step toward the knowledge project), and an employer-governed workspace (pending the governance question).
+- [ ] Pilot against a method project, a multi-repository software project, and a non-Git knowledge project. Candidates (2026-11-29): the Heddle workspace (multi-repository, upstream contract), an analysis project kept in Git (a step toward the knowledge project), and an employer-governed workspace (D-2026-11-29c). A pilot that hits friction promotes the matching findings line (D-2026-11-29b).
 - [ ] Add exception-driven recurring checks only after the manual flow is reliable.
 - [ ] Add a voice frontend only after the neutral interaction contract survives the pilots.
 
@@ -136,48 +136,52 @@ recorded that evidence and the principal's calls ("proposed on all"):
 - **Retiring the workspace commit guard** is now allowed by C4, and stays the principal's
   call.
 
-### Revision 2026-11-29: one skill with routed references, and work beyond one code repository
+### Revision 2026-11-29: one skill with routed references
 
 The principal asked for the method to be finer-grained and lighter on every session's context,
 and to stay useful for their other kinds of work until a scenario grows its own rules.
 
 - **Shape, the principal's call:** keep one skill and move detail into `references/`, rather than
-  splitting into several skills. A separate skill that fails to trigger silently drops its rules
-  ("never merge", "the repository is the truth"), and each one adds a description every session
-  pays for. The core keeps recognition, records, entry, stances, decision rights, tranche.1–2,
-  verify.1–2 and context, plus a routing table. Re-entry and stop rules (entry.*, tranche.3–5)
-  stay in the core because the A3 run missed the binding constraints. The split landed as a
-  verbatim move before any new text; only verify.3–4 and subst.* left the core, and decisions.1
-  now points to the clean-room critique.
-- **What the other work showed** (observed 2026-11-29, described generically here): a family of
-  repositories with one upstream contract and paired PRs; an analysis project whose data files
-  are the records, whose generated output is never hand-edited, whose stages are isolated by
-  configuration, and which hands work between a chat and a coding session through a tracked log;
-  and a workspace run under an employer's own governance with a generated status board. The
-  general parts became shape.1–6. Project specifics stayed out (evolve.2).
+  splitting into several skills. A separate skill that fails to trigger silently drops its rules,
+  and each one adds a description every session pays for. The core keeps everything a
+  conversation can trigger without reading a file (rec, records, entry, stances, decision rights,
+  tranche.1–5, verify.1–2, context) plus a routing table. Only verify.3–4 and subst.* left it,
+  verbatim; decisions.1 points to the clean-room critique.
 - **Taken from the evaluation of tw93's Waza skills** (MIT, revision unverified; installed only
-  for this evaluation): the prune ledger and line-preservation idea (evolve.3, subst.4,
+  for this evaluation): the prune ledger and preservation idea (evolve.3, subst.4,
   `tools/check-preservation.py`, written independently); promote vs do-not-promote (evolve.2);
   "the red run must be run" (verify.3); "no verification claim without this session's output"
-  (verify.1); the three-round review cap and finding quality (review.1–2). The skill header of
-  outcome, done-when, evidence and output is already covered by the envelope's Outcome and
-  Proof, so it is not added. **Not taken:** its forced output prefix, multilingual synonym lists
-  in skill descriptions, and `check`'s ship mode, which follows through to merging (decisions.4).
-- **Contract triggers named (contract.1):** T4 and T5, because apart from verify.1 the new
-  rules and the preservation tool rest on no recorded friction; T2, because this is a second
-  consecutive session on the method. The PR asks the principal to override them out loud or
-  send the rules to findings lines.
-- **Clean-room critique (subst.2), 2026-11-29:** "merge after fixes". The fixes: re-entry and
-  stop rules back in the core; decisions.1 reaches subst.2; rec.2 cannot loosen decision rights;
-  evolve.1 without an escape clause; one checklist per cross-repository tranche; harder
-  preservation and id checks. Its argument that the shape rules should wait for the pilots is
-  the T4 question above.
-- **Open for the principal:** whose rules win in a project an employer or co-owners govern, and
-  how the method's decision rights sit inside theirs. Recorded in the skill's open questions;
-  until then, rec.2 never lets a closer instruction loosen decisions.1 or decisions.4.
-- **Findings off this track** (proj.8), reported to the principal in session: one consumer
-  workspace carries a v0.8.1 copy of the skill (shape.6), and some consumer repositories keep
-  their rules in a `CLAUDE.md` that does not import `AGENTS.md`, or in `CLAUDE.md` alone.
+  (verify.1, friction: an agent reported a batch fast-forward done before re-checking it). The
+  skill header of outcome, done-when, evidence and output is covered by the envelope.
+  **Not taken:** its forced output prefix, multilingual synonym lists in skill descriptions, and
+  `check`'s ship mode, which follows through to merging (decisions.4).
+- **Contract triggers named (contract.1):** T4 and T5, because apart from verify.1 the new rules
+  and the tool rest on no recorded friction; T2, because this is a second consecutive session on
+  the method.
+- **Clean-room critique (subst.2):** "merge after fixes". The fixes landed in the PR: re-entry
+  and stop rules back in the core; decisions.1 reaches subst.2; rec.2 cannot loosen decision
+  rights; evolve.1 without an escape clause; harder preservation and id checks.
+
+**Calls, principal, 2026-11-29:**
+
+- D-2026-11-29a: **T4 and T5 overridden** for evolve.1–5 and `tools/check-preservation.py`,
+  which this release already exercised.
+- D-2026-11-29b: **Rules for work beyond one code repository** (multi-repository workspaces,
+  upstream contracts, generated outputs, analysis kept in Git, hand-offs between sessions,
+  copies of the method) **and the review rules** (round cap, finding quality) **go to findings
+  lines** in [`.claude/backlog.md`](../.claude/backlog.md) until a pilot produces friction. The
+  drafts are in the v1.3.0 PR's history.
+- D-2026-11-29c: **Governance precedence** in a project an employer or co-owners govern **stays
+  open**, with a floor: rec.2 never lets a closer instruction loosen decisions.1 or decisions.4.
+
+The other work observed 2026-11-29, described generically: a family of repositories with one
+upstream contract and paired PRs; an analysis project whose data files are the records and whose
+generated output is never hand-edited; a workspace run under an employer's own governance. These
+are the pilot candidates above.
+
+**Findings off this track** (proj.8), reported to the principal in session: one consumer
+workspace carries a v0.8.1 copy of the skill; some consumer repositories keep their rules in a
+`CLAUDE.md` that does not import `AGENTS.md`, or in `CLAUDE.md` alone.
 
 ### Sources
 
