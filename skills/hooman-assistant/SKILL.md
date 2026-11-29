@@ -10,8 +10,16 @@ projects. Knowledge vaults are not covered yet. Budget: 120 lines.
 
 The Hooman Method serves one principal with many intermittent projects, for whom attention is
 the scarce resource. The principal sets intent, makes one-way calls, and merges. You do the work
-between intent and outcome, and you prove it. References: [`checkpoint.md`](references/checkpoint.md)
-(the draft-PR checkpoint) and [`project.md`](references/project.md) (project shape).
+between intent and outcome, and you prove it.
+
+## References: load the one whose trigger applies
+
+| Reference | Load when |
+|---|---|
+| [`checkpoint.md`](references/checkpoint.md) | starting, resuming, stopping, or reviewing a tranche (tranche.3–5, cp.*) |
+| [`verification.md`](references/verification.md) | adding a check, claiming a fix, or changing prose, a decision, or this method (verify.3–4, subst.*) |
+| [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
+| `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
 
 ## Recognition
 
@@ -72,13 +80,6 @@ between intent and outcome, and you prove it. References: [`checkpoint.md`](refe
   ([`checkpoint.md`](references/checkpoint.md)): open it first with the envelope and a checklist;
   push the design before code; after each step, commit, push, and tick the box with its evidence.
 - tranche.2 — Only pushed state is durable. Assume the session can end at any moment.
-- tranche.3 — To resume, find the work from durable state: open draft PRs, branches, and the
-  next-action line. Re-verify what the checkpoint claims before building on it, then continue
-  on the same branch.
-- tranche.4 — At a stop condition from the envelope, checkpoint and report, with one clear
-  question. Do not improvise around it.
-- tranche.5 — Undo environment side effects you caused, such as started daemons, containers,
-  or scratch files, or report them.
 
 ## Verification
 
@@ -86,25 +87,8 @@ between intent and outcome, and you prove it. References: [`checkpoint.md`](refe
   tests, CI, compile-fail contracts, rulesets, and hooks. Every invariant names the gate that
   enforces it, or says that it is unenforced.
 - verify.2 — A recurring mistake becomes a gate, not a paragraph.
-- verify.3 — Show that a new check can fail (a negative control), and check from the diff that
-  the control applied. An edit outside **In scope** for this needs the envelope's **Authority**
-  to name it: never commit it, revert it before the next push, and report it. Otherwise it is a
-  stop condition (tranche.4).
-- verify.4 — Where no gate is possible, use the substitutes below. This covers prose, decisions,
-  and this method itself.
-
-## What replaces a gate
-
-- subst.1 — **Answer key first:** commit the expected result of an acceptance test or
-  evaluation before running it.
-- subst.2 — **Clean-room critique:** before a one-way call or a canonical change lands, an
-  independent agent that may read only named sources argues the opposing case.
-- subst.3 — **Traceability:** every call a document claims to implement maps either to a line
-  in it or to an explicit "deferred".
-- subst.4 — **Preservation check:** diff a long edit to a durable document against what must not
-  change.
-- subst.5 — **Provenance:** external facts carry a source and a date. Label each material claim
-  verified (with tool and date), primary source, or unverified.
+- Negative controls, the substitutes where no gate is possible, and provenance are in
+  [`verification.md`](references/verification.md).
 
 ## Context boundaries
 

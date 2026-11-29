@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = "skills/hooman-assistant/SKILL.md"
 CHECKPOINT = "skills/hooman-assistant/references/checkpoint.md"
 PROJECT = "skills/hooman-assistant/references/project.md"
+VERIFICATION = "skills/hooman-assistant/references/verification.md"
 COMMENTS = "coding-conventions/swift/comment-standard.md"
 
 LINE_BUDGETS = {
@@ -25,7 +26,8 @@ LINE_BUDGETS = {
 RULE_FILES = {
     "hooman-contract.md": r"\*\*(T\d+)\s+—",
     SKILL: r"^-\s+([a-z]+\.\d+)\s+—",
-    CHECKPOINT: r"^-\s+(cp\.\d+)\s+—",
+    CHECKPOINT: r"^-\s+((?:cp|tranche)\.\d+)\s+—",
+    VERIFICATION: r"^-\s+((?:verify|subst)\.\d+)\s+—",
     PROJECT: r"^-\s+(proj\.\d+)\s+—",
     COMMENTS: r"^-\s+((?:cm|ca|cr)\.\d+)\s+—",
 }
@@ -45,7 +47,7 @@ CHECKPOINT_MARKERS = [
 ]
 
 # All skill files carry the same method revision.
-VERSIONED = [SKILL, CHECKPOINT, PROJECT]
+VERSIONED = [SKILL, CHECKPOINT, PROJECT, VERIFICATION]
 VERSION_RE = re.compile(r"^v(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)", re.M)
 
 LINK_RE = re.compile(r"\]\((?!https?://|mailto:|#)([^)#\s]+)")

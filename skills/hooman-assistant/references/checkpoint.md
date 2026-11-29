@@ -32,6 +32,16 @@ Copy it verbatim. Leave no section empty: write `none`.
 - [ ] N. Summary with evidence; side effects undone or listed
 ```
 
+## Resuming, stopping, and cleaning up
+
+- tranche.3 — To resume, find the work from durable state: open draft PRs, branches, and the
+  next-action line. Re-verify what the checkpoint claims before building on it, then continue
+  on the same branch.
+- tranche.4 — At a stop condition from the envelope, checkpoint and report, with one clear
+  question. Do not improvise around it.
+- tranche.5 — Undo environment side effects you caused, such as started daemons, containers,
+  or scratch files, or report them.
+
 ## Rules
 
 - cp.1 — Open the draft PR first, from an isolated branch and checkout. Push the design (step 1)
