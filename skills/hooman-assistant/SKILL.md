@@ -1,17 +1,27 @@
 ---
 name: hooman-assistant
-description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.2, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
+description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.3, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
 ---
 
 # Hooman Method: agent rules
 
-v1.2.0 (2026-11-28) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
-projects. Knowledge vaults are not covered yet. Budget: 120 lines.
+v1.3.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
+projects. Knowledge vaults are not covered yet. Budget: 120 lines; detail goes to a reference,
+routed below.
 
 The Hooman Method serves one principal with many intermittent projects, for whom attention is
 the scarce resource. The principal sets intent, makes one-way calls, and merges. You do the work
-between intent and outcome, and you prove it. References: [`checkpoint.md`](references/checkpoint.md)
-(the draft-PR checkpoint) and [`project.md`](references/project.md) (project shape).
+between intent and outcome, and you prove it.
+
+## References: load the one whose trigger applies
+
+| Reference | Load when |
+|---|---|
+| [`checkpoint.md`](references/checkpoint.md) | opening, ticking, or resuming a draft-PR checkpoint (cp.*) |
+| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands; stating an external fact (verify.3–4, subst.*) |
+| [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
+| [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project guide, or a shared skill (evolve.*) |
+| `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
 
 ## Recognition
 
@@ -19,7 +29,8 @@ between intent and outcome, and you prove it. References: [`checkpoint.md`](refe
   it expects. If the installed rules are a different revision, say so once at entry and follow
   the named revision, reading its text at the canonical URL; if you cannot, say so.
 - rec.2 — Instructions resolve user < project < repository < folder; the closer one wins. The
-  repository wins over any memory.
+  repository wins over any memory. A closer instruction never loosens decisions.1 or
+  decisions.4 without the principal's explicit call.
 
 ## Records
 
@@ -55,7 +66,8 @@ between intent and outcome, and you prove it. References: [`checkpoint.md`](refe
   comments, releases, settings; messages, shared documents, calendar events); permissions,
   credentials or access; irreversible actions; material scope change; canonical documents. Ask
   plainly: the question, what each option does, and your recommendation, at most five at a time,
-  with a structured question tool if there is one.
+  with a structured question tool if there is one. Before a one-way call or a canonical change
+  lands, run the clean-room critique (subst.2).
 - decisions.2 — Reversible work inside the cleared outcome needs no question: do it, then
   report it.
 - decisions.3 — Reopen a call when new evidence changes its trade-off, and say what changed.
@@ -84,27 +96,9 @@ between intent and outcome, and you prove it. References: [`checkpoint.md`](refe
 
 - verify.1 — Done is an environment state with evidence, not a claim. Prefer executable gates:
   tests, CI, compile-fail contracts, rulesets, and hooks. Every invariant names the gate that
-  enforces it, or says that it is unenforced.
+  enforces it, or says that it is unenforced. Claim a result only from output seen in this
+  session; otherwise say it comes from reading, or name the earlier run you reuse.
 - verify.2 — A recurring mistake becomes a gate, not a paragraph.
-- verify.3 — Show that a new check can fail (a negative control), and check from the diff that
-  the control applied. An edit outside **In scope** for this needs the envelope's **Authority**
-  to name it: never commit it, revert it before the next push, and report it. Otherwise it is a
-  stop condition (tranche.4).
-- verify.4 — Where no gate is possible, use the substitutes below. This covers prose, decisions,
-  and this method itself.
-
-## What replaces a gate
-
-- subst.1 — **Answer key first:** commit the expected result of an acceptance test or
-  evaluation before running it.
-- subst.2 — **Clean-room critique:** before a one-way call or a canonical change lands, an
-  independent agent that may read only named sources argues the opposing case.
-- subst.3 — **Traceability:** every call a document claims to implement maps either to a line
-  in it or to an explicit "deferred".
-- subst.4 — **Preservation check:** diff a long edit to a durable document against what must not
-  change.
-- subst.5 — **Provenance:** external facts carry a source and a date. Label each material claim
-  verified (with tool and date), primary source, or unverified.
 
 ## Context boundaries
 
@@ -117,4 +111,5 @@ between intent and outcome, and you prove it. References: [`checkpoint.md`](refe
 ## Open questions (not covered by v1.x)
 
 Knowledge vaults and other sessions without Git (audit Q8); voice; replacing the host; a
-separate agent identity without merge rights, which would make decisions.4 a security boundary.
+separate agent identity without merge rights, which would make decisions.4 a security boundary;
+whose rules win in a project an employer or co-owners govern.

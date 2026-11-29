@@ -1,6 +1,6 @@
 # Project shape
 
-v1.2.0 (2026-11-28) · part of the `hooman-assistant` skill · load when setting up a project
+v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when setting up a project
 under the method, or realigning one.
 
 A governed project needs very little: the repository's own records, gates that enforce what must
@@ -19,7 +19,8 @@ entry.1 now asks for them.
   - the gate commands (build, test, the checks that enforce invariants)
   - where decisions, invariants, and the next action live
 
-  Do not paste method rules into it; link to them.
+  Do not paste method rules into it; link to them. A guide that grows is pruned with a ledger
+  (evolve.3).
 - proj.2 — **Next-action line:** the first line of each roadmap track is the single next
   concrete action. It is the re-entry surface (records.2).
 - proj.3 — **Decision log:** numbered decisions with the reasoning and the date, recorded in the

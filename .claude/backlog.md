@@ -7,6 +7,26 @@ across sessions and gaps.
 
 ## Open
 
+Findings lines from D-2026-11-29b (`roadmap/reboot.md`): drafted rules without recorded
+friction (T4), parked until a pilot hits the friction. Drafts: the v1.3.0 PR's history
+(`references/shapes.md`, the review section of `references/verification.md`).
+
+- **Multi-repository workspace:** the root holds the cross-repo next action and decisions;
+  re-entry reads the root first; detect workspace mode from files on disk. [open]
+- **Upstream contracts:** downstream copies are synced, never edited; a cross-repo change is one
+  tranche, a draft PR per repo, the upstream PR holding the envelope and the only checklist and
+  stating the merge order. [open]
+- **Generated outputs:** edit the source and regenerate, never hand-edit; gate that outputs
+  match. [open]
+- **Analysis kept in Git:** the data files are the truth; published claims carry provenance
+  (subst.5). [open]
+- **Hand-offs between sessions:** through a repository record, never only a transcript; the
+  receiver verifies. [open]
+- **Copies of the method in consumer projects:** name the revision and link or symlink; an older
+  copy is a stale record (records.3). [open]
+- **Review rounds and finding quality:** at most three review-and-fix rounds per outcome; a
+  finding names file, line, trigger, and why guards miss it; a clean review is complete. [open]
+
 - **Stale revision-stamp check for `tools/check-docs.py`.** Flag a governed doc
   whose `vX.Y.Z (YYYY-MM-DD)` stamp date predates its last git edit: the class of
   miss behind the v0.8.1 reference sweep (2026-06-19), and behind the design
