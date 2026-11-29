@@ -1,12 +1,13 @@
 ---
 name: hooman-assistant
-description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.2, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
+description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.3, Git projects, including multi-repository workspaces and analysis kept in Git). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
 ---
 
 # Hooman Method: agent rules
 
-v1.2.0 (2026-11-28) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
-projects. Knowledge vaults are not covered yet. Budget: 120 lines.
+v1.3.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git
+projects, including multi-repository workspaces and analysis kept in Git. Knowledge vaults are
+not covered yet. Budget: 110 lines; detail goes to a reference, routed below.
 
 The Hooman Method serves one principal with many intermittent projects, for whom attention is
 the scarce resource. The principal sets intent, makes one-way calls, and merges. You do the work
@@ -17,8 +18,10 @@ between intent and outcome, and you prove it.
 | Reference | Load when |
 |---|---|
 | [`checkpoint.md`](references/checkpoint.md) | starting, resuming, stopping, or reviewing a tranche (tranche.3–5, cp.*) |
-| [`verification.md`](references/verification.md) | adding a check, claiming a fix, or changing prose, a decision, or this method (verify.3–4, subst.*) |
+| [`verification.md`](references/verification.md) | adding a check, claiming a fix, reviewing, or changing prose, a decision, or this method (verify.3–4, subst.*, review.*) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
+| [`shapes.md`](references/shapes.md) | the work spans repositories, syncs a contract, generates outputs, is analysis rather than code, or is handed between sessions (shape.*) |
+| [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project guide, or a shared skill (evolve.*) |
 | `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
 
 ## Recognition
@@ -85,7 +88,8 @@ between intent and outcome, and you prove it.
 
 - verify.1 — Done is an environment state with evidence, not a claim. Prefer executable gates:
   tests, CI, compile-fail contracts, rulesets, and hooks. Every invariant names the gate that
-  enforces it, or says that it is unenforced.
+  enforces it, or says that it is unenforced. Claim a result only from output seen in this
+  session; otherwise say it comes from reading, or name the earlier run you reuse.
 - verify.2 — A recurring mistake becomes a gate, not a paragraph.
 - Negative controls, the substitutes where no gate is possible, and provenance are in
   [`verification.md`](references/verification.md).
@@ -101,4 +105,5 @@ between intent and outcome, and you prove it.
 ## Open questions (not covered by v1.x)
 
 Knowledge vaults and other sessions without Git (audit Q8); voice; replacing the host; a
-separate agent identity without merge rights, which would make decisions.4 a security boundary.
+separate agent identity without merge rights, which would make decisions.4 a security boundary;
+whose rules win in a project an employer or co-owners govern.

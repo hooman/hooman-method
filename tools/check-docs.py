@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the small invariants that keep the Hooman docs lean (v1.0)."""
+"""Check the small invariants that keep the Hooman docs lean (v1.3)."""
 
 from __future__ import annotations
 
@@ -14,11 +14,20 @@ SKILL = "skills/hooman-assistant/SKILL.md"
 CHECKPOINT = "skills/hooman-assistant/references/checkpoint.md"
 PROJECT = "skills/hooman-assistant/references/project.md"
 VERIFICATION = "skills/hooman-assistant/references/verification.md"
+SHAPES = "skills/hooman-assistant/references/shapes.md"
+EVOLVE = "skills/hooman-assistant/references/evolve.md"
 COMMENTS = "coding-conventions/swift/comment-standard.md"
 
+# The core loads whenever the skill does; detail goes to a reference (evolve.4), so the
+# core's budget only shrinks. References load on their trigger and get a page each.
 LINE_BUDGETS = {
     "hooman-contract.md": 90,
-    SKILL: 120,
+    SKILL: 110,
+    CHECKPOINT: 70,
+    PROJECT: 70,
+    VERIFICATION: 70,
+    SHAPES: 70,
+    EVOLVE: 70,
     COMMENTS: 110,
 }
 
@@ -27,7 +36,9 @@ RULE_FILES = {
     "hooman-contract.md": r"\*\*(T\d+)\s+—",
     SKILL: r"^-\s+([a-z]+\.\d+)\s+—",
     CHECKPOINT: r"^-\s+((?:cp|tranche)\.\d+)\s+—",
-    VERIFICATION: r"^-\s+((?:verify|subst)\.\d+)\s+—",
+    VERIFICATION: r"^-\s+((?:verify|subst|review)\.\d+)\s+—",
+    SHAPES: r"^-\s+(shape\.\d+)\s+—",
+    EVOLVE: r"^-\s+(evolve\.\d+)\s+—",
     PROJECT: r"^-\s+(proj\.\d+)\s+—",
     COMMENTS: r"^-\s+((?:cm|ca|cr)\.\d+)\s+—",
 }
@@ -47,7 +58,7 @@ CHECKPOINT_MARKERS = [
 ]
 
 # All skill files carry the same method revision.
-VERSIONED = [SKILL, CHECKPOINT, PROJECT, VERIFICATION]
+VERSIONED = [SKILL, CHECKPOINT, PROJECT, VERIFICATION, SHAPES, EVOLVE]
 VERSION_RE = re.compile(r"^v(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)", re.M)
 
 # Rule ids cited in the live documents must be defined in RULE_FILES. Audits and session
