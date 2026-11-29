@@ -50,6 +50,19 @@ CHECKPOINT_MARKERS = [
 VERSIONED = [SKILL, CHECKPOINT, PROJECT, VERIFICATION]
 VERSION_RE = re.compile(r"^v(\d+\.\d+\.\d+) \(\d{4}-\d{2}-\d{2}\)", re.M)
 
+# Rule ids cited in the live documents must be defined in RULE_FILES. Audits and session
+# records are historical: they cite ids as they were, so they are not checked.
+CITED_IN = ["AGENTS.md", "README.md", "hooman-contract.md", "hooman-method-context.md"]
+CITED_GLOBS = ["skills/**/*.md", "design-stance/**/*.md", "coding-conventions/**/*.md"]
+CITE_RE = re.compile(
+    r"(?<![\w.])((?:rec|records|entry|stance|decisions|contract|tranche|verify|subst|context"
+    r"|cp|proj|review|evolve|shape)\.\d+)\b"
+)
+
+# Every reference the skill carries must be routed from SKILL.md, or no agent loads it.
+REFERENCES_DIR = "skills/hooman-assistant/references"
+PACKED_REFERENCES = ["hooman-contract.md"]
+
 LINK_RE = re.compile(r"\]\((?!https?://|mailto:|#)([^)#\s]+)")
 
 
@@ -99,6 +112,34 @@ def check_versions(errors: list[str]) -> None:
         errors.append(f"skill files disagree on revision: {versions}")
 
 
+def defined_ids() -> set[str]:
+    ids: set[str] = set()
+    for path, pattern in RULE_FILES.items():
+        ids.update(re.findall(pattern, text(path), re.M))
+    return ids
+
+
+def check_cited_ids(errors: list[str]) -> None:
+    defined = defined_ids()
+    paths = list(CITED_IN)
+    for glob in CITED_GLOBS:
+        paths.extend(str(p.relative_to(ROOT)) for p in sorted(ROOT.glob(glob)))
+    for path in paths:
+        for rule_id in sorted(set(CITE_RE.findall(text(path)))):
+            if rule_id not in defined:
+                errors.append(f"{path}: cites {rule_id}, which no rule file defines")
+
+
+def check_references_routed(errors: list[str]) -> None:
+    skill = text(SKILL)
+    names = [p.name for p in sorted((ROOT / REFERENCES_DIR).glob("*.md"))] + PACKED_REFERENCES
+    for name in names:
+        # A routing-table row: the reference first, then a non-empty trigger cell.
+        row = re.compile(rf"^\| \[?`{re.escape(name)}`[^|]*\|\s*[^|\s][^|]*\|", re.M)
+        if not row.search(skill):
+            errors.append(f"{SKILL}: reference {name} has no row in the routing table")
+
+
 def markdown_files() -> list[str]:
     """Every Markdown file in the repository. A relative link anywhere can break, and a
     roadmap link into a sibling repository did, unseen, while only five files were checked."""
@@ -122,6 +163,8 @@ def main() -> int:
     check_checkpoint_template(errors)
     check_versions(errors)
     check_relative_links(errors)
+    check_cited_ids(errors)
+    check_references_routed(errors)
 
     if errors:
         for error in errors:
