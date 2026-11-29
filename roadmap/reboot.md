@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal reviews hooman-method PR #8 (full audit, stale-doc fixes, Swift conventions and comment standard, `.skill` release mechanism) and answers its questions, then releases with `gh workflow run release.yml -R hooman/hooman-method -f version=<X.Y.Z>`. v1.0 is installed: the synced `hooman-assistant` skill was byte-identical to `v1.0.0` on 2026-11-27, and the capnproto-swift workspace names `v1.0.0` with no `references/` copy.
+**Next action:** the principal reviews the v1.3.0 PR (branch `method/v1.3-references`: one skill with routed references, work-shape and evolve rules, new gates), answers its questions, including whose rules win in an employer- or co-owner-governed project, merges it, then releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.3.0` and removes the skills installed only for the 2026-11-29 evaluation. v1.2.0 is the current release (PR #11, merged 2026-11-28).
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -36,7 +36,7 @@ Observed friction justifying this track:
 - [x] Specify tranche sizing, autonomy, recovery, and frontend neutrality.
 - [x] Decide the supporting harness's repository boundary.
 - [x] Implement and prove the first end-to-end vertical slice.
-- [ ] Pilot against a method project, a multi-repository software project, and a non-Git knowledge project.
+- [ ] Pilot against a method project, a multi-repository software project, and a non-Git knowledge project. Candidates (2026-11-29): the Heddle workspace (multi-repository, upstream contract), an analysis project kept in Git (a step toward the knowledge project), and an employer-governed workspace (pending the governance question).
 - [ ] Add exception-driven recurring checks only after the manual flow is reliable.
 - [ ] Add a voice frontend only after the neutral interaction contract survives the pilots.
 
@@ -135,6 +135,37 @@ recorded that evidence and the principal's calls ("proposed on all"):
   rights, remains open.
 - **Retiring the workspace commit guard** is now allowed by C4, and stays the principal's
   call.
+
+### Revision 2026-11-29: one skill with routed references, and work beyond one code repository
+
+The principal asked for the method to be finer-grained and lighter on every session's context,
+and to stay useful for their other kinds of work until a scenario grows its own rules.
+
+- **Shape, the principal's call:** keep one skill and move detail into `references/`, rather than
+  splitting into several skills. A separate skill that fails to trigger silently drops its rules
+  ("never merge", "the repository is the truth"), and each one adds a description every session
+  pays for. The core keeps recognition, records, entry, stances, decision rights, tranche.1–2,
+  verify.1–2 and context, plus a routing table. entry.* stays in the core because the A3 run
+  missed the binding constraints. The split landed as a verbatim move before any new text.
+- **What the other work showed** (observed 2026-11-29, described generically here): a family of
+  repositories with one upstream contract and paired PRs; an analysis project whose data files
+  are the records, whose generated output is never hand-edited, whose stages are isolated by
+  configuration, and which hands work between a chat and a coding session through a tracked log;
+  and a workspace run under an employer's own governance with a generated status board. The
+  general parts became shape.1–6. Project specifics stayed out (evolve.2).
+- **Taken from the evaluation of tw93's Waza skills** (MIT, revision unverified; installed only
+  for this evaluation): the prune ledger and line-preservation idea (evolve.3, subst.4,
+  `tools/check-preservation.py`, written independently); promote vs do-not-promote (evolve.2);
+  "the red run must be run" (verify.3); "no verification claim without this session's output"
+  (verify.1); the three-round review cap and finding quality (review.1–2). The skill header of
+  outcome, done-when, evidence and output is already covered by the envelope's Outcome and
+  Proof, so it is not added. **Not taken:** its forced output prefix, multilingual synonym lists
+  in skill descriptions, and `check`'s ship mode, which follows through to merging (decisions.4).
+- **Open for the principal:** whose rules win in a project an employer or co-owners govern, and
+  how the method's decision rights sit inside theirs. Recorded in the skill's open questions.
+- **Findings off this track** (proj.8), reported to the principal in session: one consumer
+  workspace carries a v0.8.1 copy of the skill (shape.6), and some consumer repositories keep
+  their rules in a `CLAUDE.md` that does not import `AGENTS.md`, or in `CLAUDE.md` alone.
 
 ### Sources
 
