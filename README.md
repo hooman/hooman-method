@@ -20,21 +20,31 @@ enough durable structure for the work to survive interruption, delegation, and r
 ## Contents
 
 - [`skills/hooman-assistant/SKILL.md`](skills/hooman-assistant/SKILL.md): the agent rules,
-  organised around four axes: stances, context boundaries, decision rights, and records.
+  organised around four axes: stances, context boundaries, decision rights, and records. The
+  core holds what every session needs and routes to each reference by its trigger.
   - [`references/checkpoint.md`](skills/hooman-assistant/references/checkpoint.md): the draft
-    PR as checkpoint.
+    PR as checkpoint, and resuming a tranche.
+  - [`references/verification.md`](skills/hooman-assistant/references/verification.md):
+    negative controls, what replaces a gate, and review.
   - [`references/project.md`](skills/hooman-assistant/references/project.md): the minimal
     shape of a governed project.
+  - [`references/shapes.md`](skills/hooman-assistant/references/shapes.md): work beyond one
+    code repository (workspaces, contracts, generated outputs, analysis, hand-offs).
+  - [`references/evolve.md`](skills/hooman-assistant/references/evolve.md): how the method and
+    project guides change, prune, and split.
 - [`hooman-contract.md`](hooman-contract.md): the principal's contract with themselves. Agents
   read only its standing triggers. The `.skill` file carries it as `references/hooman-contract.md`.
 - [`design-stance/`](design-stance/) and [`coding-conventions/`](coding-conventions/): design
   stances and coding-guideline indexes.
 - [`hooman-notes.md`](hooman-notes.md): rationale and provenance from v0.x. Historical; never
   needed to operate.
-- [`tools/check-docs.py`](tools/check-docs.py): document checks (budgets, unique rule ids, the
-  checkpoint template, consistent revisions, and links in every Markdown file).
+- [`tools/check-docs.py`](tools/check-docs.py): document checks (budgets, unique and defined
+  rule ids, the checkpoint template, consistent revisions, routed references, and links in every
+  Markdown file).
 - [`tools/package-skill.py`](tools/package-skill.py): packs each skill into a reproducible
   `.skill` file, after validating it.
+- [`tools/check-preservation.py`](tools/check-preservation.py): lists the sentences of the
+  durable documents an edit removed, for the change's ledger (subst.4).
 - [`CHANGELOG.md`](CHANGELOG.md), [`AGENTS.md`](AGENTS.md), and the dated
   [`audits/`](audits/hooman-method-audits/).
 - [`roadmap/reboot.md`](roadmap/reboot.md): the current track and its next action.
@@ -57,7 +67,9 @@ enough durable structure for the work to survive interruption, delegation, and r
 ## Checks
 
 `python3 tools/check-docs.py` and `python3 tools/package-skill.py --check`. The `check` workflow
-runs both on every PR and on `main`, and uploads the packed `.skill` files as an artifact.
+runs both on every PR and on `main`, and uploads the packed `.skill` files as an artifact. A
+long edit to a durable document also runs `python3 tools/check-preservation.py origin/main` and
+accounts for each lost sentence in its PR.
 
 ## Releasing
 

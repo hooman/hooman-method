@@ -8,6 +8,27 @@ workflow requires an entry headed `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-29
+
+One skill, with its detail in references the core routes to by trigger, and rules that carry the method beyond a single code repository. The scenarios come from the principal's other projects, observed 2026-11-29. Several rules come from evaluating tw93's Waza skills (MIT, revision unverified), installed only for that evaluation.
+
+### Added
+- **A routing table in `SKILL.md`:** each reference, and the trigger that loads it.
+- **`references/verification.md`:** verify.3–4 and subst.1–5, moved verbatim, plus **review.1–2** (a three-round cap on review and fix; what a finding must name; a clean review is a complete result).
+- **`references/shapes.md` (shape.1–6):** multi-repository workspaces, upstream contracts, generated outputs, analysis kept in Git, hand-offs between sessions, and copies of the method in consumer projects.
+- **`references/evolve.md` (evolve.1–5):** rules enter from friction; promote only reusable workflow constraints; prune or split with a ledger and move before compressing; place each passage by when it loads; when a scenario earns its own reference or skill.
+- **`tools/check-preservation.py`:** lists every sentence of the durable documents an edit removed, so each can be matched to a ledger row (subst.4). The idea comes from the Waza `health` prune ledger; the code is independent.
+- **`check-docs.py` gates:** a cited rule id must be defined; each reference needs a row in the routing table; the new references carry ids, budgets and the revision stamp.
+
+### Changed
+- **tranche.3–5** move to `references/checkpoint.md`, verbatim. **entry.*** stays in the core, because the A3 cold-entry run missed the binding constraints.
+- **verify.1:** claim a result only from this session's output. Friction: on 2026-11-29 an agent reported a batch fast-forward done before it re-checked it.
+- **verify.3:** a regression test counts only once it has been seen failing on the unfixed code.
+- **subst.4:** names the ledger and the preservation tool.
+- **proj.1:** a growing guide is pruned with a ledger; a workspace root holds only what crosses its members.
+- **Scope:** Git projects, including multi-repository workspaces and analysis kept in Git. The `SKILL.md` budget drops from 120 to 110 lines.
+- **Open questions:** whose rules win in a project an employer or co-owners govern.
+
 ## [1.2.0] - 2026-11-28
 
 The principal's answers to the 2026-11-27 audit (its "Decisions" section). Every rule change below comes from a friction event recorded in Q4.
