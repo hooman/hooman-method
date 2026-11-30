@@ -177,18 +177,22 @@ and to stay useful for their other kinds of work until a scenario grows its own 
 **Calls, principal, 2026-11-29, on PR #14** (the chat-side review of v1.3.0; audit addendum
 A-29 to A-36 and its decisions):
 
-- D-2026-11-29d: **The clean-room critique** runs before a canonical change or a call on
-  identity, direction or an irreversible action; other one-way calls need only the plain ask
-  (Q11).
+- D-2026-11-29d: **The clean-room critique** runs before a canonical change or a call on identity,
+  direction, permissions, credentials or access, or an irreversible action; other one-way calls
+  need only the plain ask (Q11, with D-2026-11-29h).
 - D-2026-11-29e: **Overrides carry a review-by date** (Q12). D-2026-11-29a is reviewed on
   2027-02-21, with the harness decision; with no friction recorded by then, evolve.1–5 and the
-  ledger check are deletion candidates. *The friction it expects is the agent's proposal, not yet
-  confirmed by the principal:* a prune, split or long edit of a durable document whose lost
+  ledger check are deletion candidates. *The friction it expects, proposed by the agent and accepted
+  by the principal (D-2026-11-29h):* a prune, split or long edit of a durable document whose lost
   constraint the ledger check catches, or a scenario that earns its own reference under evolve.5.
 - D-2026-11-29f: **Q8 reopened** (decisions.3): the skill also loads when the principal names a
   governed project, even without a checkout, so friction from sessions without Git can be
   recorded (Q13).
 - D-2026-11-29g: **The ledger stays in the PR description** (Q14).
+- D-2026-11-29h: **Confirmations on PR #14:** permissions, credentials or access stay among the
+  calls the critique covers ("You are correct. Add them back."); rec.1's reading of `AGENTS.md`
+  without a checkout stays ("OK, keep it."); v1.4.0, its changelog date and D-2026-11-29e's
+  expected friction are accepted ("accepted").
 
 Note: subst.5 is back in the core (A-31), so the revision above no longer says where it lives.
 

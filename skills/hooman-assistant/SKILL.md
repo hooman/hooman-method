@@ -18,7 +18,7 @@ between intent and outcome, and you prove it.
 | Reference | Load when |
 |---|---|
 | [`checkpoint.md`](references/checkpoint.md) | opening, ticking, resuming, or reviewing a draft-PR checkpoint (cp.*) |
-| [`verification.md`](references/verification.md) | adding or changing a check or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method, or before a canonical change or a call on identity, direction or an irreversible action lands (verify.3–4, subst.1–4) |
+| [`verification.md`](references/verification.md) | adding or changing a check or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method, or before a canonical change or a call on identity, direction, permissions, credentials or access, or an irreversible action lands (verify.3–4, subst.1–4) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
 | [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.*) |
 | `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
@@ -68,8 +68,8 @@ between intent and outcome, and you prove it.
   access; irreversible actions; material scope change; canonical documents. Ask plainly: the
   question, what each option does, and your recommendation, at most five at a time, with a
   structured question tool if there is one. Run the clean-room critique (subst.2) before a
-  canonical change, or a call on identity, direction or an irreversible action, lands; other
-  one-way calls need only the plain ask.
+  canonical change, or a call on identity, direction, permissions, credentials or access, or an
+  irreversible action, lands; other one-way calls need only the plain ask.
 - decisions.2 — Reversible work inside the cleared outcome needs no question: do it, then
   report it.
 - decisions.3 — Reopen a call when new evidence changes its trade-off, and say what changed.

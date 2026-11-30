@@ -1,9 +1,9 @@
 # Verification and what replaces a gate
 
-v1.4.0 (2026-11-29) · part of the `hooman-assistant` skill · load when adding or changing a
-check or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method,
-or before a canonical change or a call on identity, direction or an irreversible action lands
-(verify.3–4, subst.1–4).
+v1.4.0 (2026-11-29) · part of the `hooman-assistant` skill · load when adding or changing a check
+or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method, or
+before a canonical change or a call on identity, direction, permissions, credentials or access, or
+an irreversible action lands (verify.3–4, subst.1–4).
 
 ## Verification
 
@@ -21,9 +21,9 @@ or before a canonical change or a call on identity, direction or an irreversible
 
 - subst.1 — **Answer key first:** commit the expected result of an acceptance test or
   evaluation before running it.
-- subst.2 — **Clean-room critique:** before a canonical change, or a call on identity, direction
-  or an irreversible action, lands (decisions.1), an independent agent that may read only named
-  sources argues the opposing case.
+- subst.2 — **Clean-room critique:** before a canonical change, or a call on identity, direction,
+  permissions, credentials or access, or an irreversible action, lands (decisions.1), an
+  independent agent that may read only named sources argues the opposing case.
 - subst.3 — **Traceability:** every call a document claims to implement maps either to a line
   in it or to an explicit "deferred".
 - subst.4 — **Preservation check:** diff a long edit to a durable document against what must not

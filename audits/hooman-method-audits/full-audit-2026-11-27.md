@@ -223,7 +223,9 @@ The principal, on PR #14: "I agree with all recommendations."
 
 | Q | Decision | Where it lands |
 |---|---|---|
-| Q11 | (a) The critique runs before a canonical change or a call on identity, direction or an irreversible action; other one-way calls need only the plain ask | decisions.1, subst.2 |
+| Q11 | (a) The critique runs before a canonical change or a call on identity, direction, permissions, credentials or access, or an irreversible action; other one-way calls need only the plain ask | decisions.1, subst.2 |
 | Q12 | (a) Every T4 or T5 override carries a review-by date and the friction it expects; the 2026-11-29 override is reviewed on 2027-02-21 | evolve.1; roadmap D-2026-11-29e |
 | Q13 | (a) Q8 reopened: the skill also loads for a session about a governed project by name | the skill's description; rec.1 |
 | Q14 | (a) The ledger stays in the PR description | — |
+
+Confirmations, the same day: permissions, credentials or access stay among the calls the critique covers; rec.1's reading of `AGENTS.md` without a checkout stays; v1.4.0 and D-2026-11-29e's expected friction are accepted (roadmap D-2026-11-29h).
