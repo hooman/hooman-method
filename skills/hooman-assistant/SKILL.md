@@ -17,10 +17,10 @@ between intent and outcome, and you prove it.
 
 | Reference | Load when |
 |---|---|
-| [`checkpoint.md`](references/checkpoint.md) | opening, ticking, or resuming a draft-PR checkpoint (cp.*) |
-| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands (verify.3–4, subst.1–4) |
+| [`checkpoint.md`](references/checkpoint.md) | opening, ticking, resuming, or reviewing a draft-PR checkpoint (cp.*) |
+| [`verification.md`](references/verification.md) | adding or changing a check or a regression test, claiming a fix, reviewing, editing a durable document, or before a one-way call or canonical change lands (verify.3–4, subst.1–4) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
-| [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project guide, or a shared skill (evolve.*) |
+| [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.*) |
 | `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
 
 ## Recognition

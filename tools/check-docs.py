@@ -167,6 +167,20 @@ def check_references_routed(errors: list[str]) -> None:
             defined = set(re.findall(RULE_FILES[routed], text(routed), re.M))
             for rule_id in sorted(cited(match.group(1)) - defined):
                 errors.append(f"{SKILL}: routing row for {name} names {rule_id}, not defined there")
+        # The routing row is the trigger's one wording: a reference's header says "load when
+        # <trigger> (<ids>)" with the same trigger, or the two drift apart unseen (2026-11-29
+        # review: the review stance loaded nothing by the table, though headers named it).
+        if (ROOT / routed).exists():
+            header = " ".join(text(routed).split("\n\n")[1].split())
+            said = re.search(r"load when (.+?)(?: \(|\.$)", header)
+            row_trigger = " ".join(match.group(1).split()).rsplit(" (", 1)[0]
+            if not said:
+                errors.append(f"{routed}: header has no 'load when' trigger")
+            elif said.group(1) != row_trigger:
+                errors.append(
+                    f"{routed}: header trigger '{said.group(1)}' differs from its routing row "
+                    f"'{row_trigger}'"
+                )
 
 
 def markdown_files() -> list[str]:

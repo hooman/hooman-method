@@ -1,8 +1,8 @@
 # Verification and what replaces a gate
 
 v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when adding or changing a
-check, claiming a fix, reviewing, or changing prose, a decision, or this method (verify.3–4,
-subst.1–4).
+check or a regression test, claiming a fix, reviewing, editing a durable document, or before a
+one-way call or canonical change lands (verify.3–4, subst.1–4).
 
 ## Verification
 

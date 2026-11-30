@@ -1,7 +1,7 @@
 # Project shape
 
-v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when setting up a project
-under the method, or realigning one.
+v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when setting up or realigning
+a governed project (proj.1–8).
 
 A governed project needs very little: the repository's own records, gates that enforce what must
 hold, and a short `AGENTS.md`. Add an artifact only when friction demands it. In one acceptance
