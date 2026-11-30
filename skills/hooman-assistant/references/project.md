@@ -1,6 +1,6 @@
 # Project shape
 
-v1.4.0 (2026-11-29) · part of the `hooman-assistant` skill · load when setting up or realigning
+v1.4.1 (2026-11-29) · part of the `hooman-assistant` skill · load when setting up or realigning
 a governed project (proj.1–8).
 
 A governed project needs very little: the repository's own records, gates that enforce what must

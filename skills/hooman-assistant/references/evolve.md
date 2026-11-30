@@ -1,6 +1,6 @@
 # Evolving the method and the guides
 
-v1.4.0 (2026-11-29) · part of the `hooman-assistant` skill · load when changing, pruning, or
+v1.4.1 (2026-11-29) · part of the `hooman-assistant` skill · load when changing, pruning, or
 splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.1–5).
 
 The method stays general until practice shows a scenario needs its own rules. These rules keep
