@@ -29,12 +29,13 @@ entry.1 now asks for them.
 - proj.4 — **Invariants with gates:** each invariant names the gate that enforces it, or is
   marked `unenforced`. An unenforced invariant is a candidate for a gate (verify.2).
 - proj.5 — **`.agents/guarded-paths`:** one glob per line for the canonical files (`AGENTS.md`,
-  anchors, the decision log, the context file, agent configuration). The user-level merge guard
-  blocks an agent's push of these to the default branch; they change through a PR the principal
-  merges. Keep any project commit guard that already blocks agent commits of them. The guard is
-  removed only by the principal's call. A guarded change the agent drafts ships as a patch with a
-  one-command apply script, kept outside tracked files, that checks the branch, applies, commits
-  as the principal and pushes; it never merges.
+  anchors, the decision log, the context file, agent configuration). Where installed, the
+  user-level merge guard blocks an agent's push of these to the default branch; they change
+  through a PR the principal merges. Keep any project commit guard that already blocks agent
+  commits of them. The guard is removed only by the principal's call. A guarded change the agent
+  drafts ships as a patch with a one-command apply script, kept outside tracked files, that checks
+  the branch, applies, commits as the principal and pushes; it never merges. The patch and script
+  live in the tranche's draft PR description, never only on this machine (records.2).
 
 ## When it earns it
 
