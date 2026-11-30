@@ -26,6 +26,13 @@ friction (T4), parked until a pilot hits the friction. Drafts: the v1.3.0 PR's h
   copy is a stale record (records.3). [open]
 - **Review rounds and finding quality:** at most three review-and-fix rounds per outcome; a
   finding names file, line, trigger, and why guards miss it; a clean review is complete. [open]
+- **Agent-visible below-threshold off-ramp:** in a governed repository, `hooman-contract.md`'s
+  "Before invoking the method" threshold is read only by the principal, so agents may default to
+  full draft-PR ceremony on small informal tasks; parked under T4 / `evolve.1` until a pilot hits
+  over-ceremony friction (2026-11-29, D-2026-11-29i). [open]
+
+- **Remove 2026-11-29 evaluation-only skills (housekeeping, unverified):** carried from the
+  `v1.4.0` roadmap next-action line so it is not lost when tightening the re-entry surface. [open]
 
 - **Stale revision-stamp check for `tools/check-docs.py`.** Flag a governed doc
   whose `vX.Y.Z (YYYY-MM-DD)` stamp date predates its last git edit: the class of

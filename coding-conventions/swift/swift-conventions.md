@@ -2,7 +2,7 @@
 
 > Global doc in hooman-method; projects name the revision they follow (`project.md`, proj.1). Sibling to `design-stance-swift.md`, which it cites for the *why* (forward-feature orientation). A lean index: it points at rules, it does not restate them. A project keeps its own specifics: floors, toolchain pins, and which optional lints are on.
 >
-> **v0.2 · 2026-11-27 · draft.** Seeded from friction in two Swift projects, capnproto-swift and a private one. Categories grow as friction appears, not by anticipation.
+> **v0.2 · 2026-11-29 · draft.** Seeded from friction in two Swift projects, capnproto-swift and a private one. Categories grow as friction appears, not by anticipation.
 
 Evidence labels: **[V]** verified, with the tool, version, OS and date; **[S]** primary source; **[?]** unverified.
 
@@ -51,7 +51,7 @@ Before writing code, find the **task-type** below and read the linked rules. The
 
 **C — Doc-comment markup** (enforced in review).
 - Follow DocC markup: `///`, then `- Parameters:`, `- Returns:` and `- Throws:`, and the contract callouts (`- Precondition:`, `- Complexity:`, …).
-- Whether those sections are required on every public declaration, or only where they carry something beyond the summary, is a project choice, pending question Q3 of the 2026-11-27 audit.
+- Whether those sections are required on every public declaration, or only where they carry something beyond the summary, is a project choice (audit Q3, decided 2026-11-28).
 - What a comment must say, and the pass that checks it, are in [`comment-standard.md`](comment-standard.md). Findings cite its rule ids (`cm.4`).
 - Uninferable rationale lives in the project's `DECISIONS.md`, never invented.
 

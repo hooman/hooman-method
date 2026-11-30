@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal reviews draft PR #14 (v1.4.0: fixes from the 2026-11-29 chat-side review of v1.3.0, and the calls on its Q11 to Q14), merges it, and releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.4.0`. Then install `hooman-assistant` v1.4.0 from the release asset on each machine, and run the first pilot in the Heddle workspace (multi-repository, upstream contract); friction there promotes the matching findings line in `.claude/backlog.md` (D-2026-11-29b). If not yet done, also remove the skills installed only for the 2026-11-29 evaluation (carried from the line before; unverified). v1.3.0 is the current release (PR #12, merged and released 2026-11-29). PR #13 is obsolete; the install and pilot it named come after this release, above.
+**Next action:** the principal reviews and merges draft PR #15, releases `v1.4.1` (`gh workflow run release.yml -R hooman/hooman-method -f version=1.4.1`), and installs it on each machine as the freeze baseline for migrating the two older consumer repositories and starting the Heddle pilot; take further method edits only from pilot friction (D-2026-11-29b).
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -193,6 +193,16 @@ A-29 to A-36 and its decisions):
   calls the critique covers ("You are correct. Add them back."); rec.1's reading of `AGENTS.md`
   without a checkout stays ("OK, keep it."); v1.4.0, its changelog date and D-2026-11-29e's
   expected friction are accepted ("accepted").
+
+**Calls, principal, 2026-11-29, on PR #15 (`v1.4.1` freeze baseline):**
+
+- D-2026-11-29i: **Freeze baseline (`v1.4.1` patch):** ship fixes and records only (no `SKILL.md`
+  rule churn)—skip mutable `**Next action:**` paragraphs in `roadmap/*.md` in
+  `tools/check-preservation.py` while keeping decisions and milestones checked, clear the stale Q3
+  pointer in `coding-conventions/swift/swift-conventions.md`, tighten the roadmap next-action line,
+  and park the agent-visible below-threshold off-ramp in `.claude/backlog.md` under T4 / `evolve.1`.
+  Freeze further method edits while migrating two older consumer repositories and running the
+  Heddle pilot; new rules enter only from pilot friction.
 
 Note: subst.5 is back in the core (A-31), so the revision above no longer says where it lives.
 
