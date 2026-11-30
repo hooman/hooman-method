@@ -26,4 +26,6 @@ one-way call or canonical change lands (verify.3–4, subst.1–4).
   in it or to an explicit "deferred".
 - subst.4 — **Preservation check:** diff a long edit to a durable document against what must not
   change. Every sentence the edit removed must match a row in the change's ledger (evolve.3);
-  the method's repository has `tools/check-preservation.py <base>` to list them.
+  the method's repository has `tools/check-preservation.py <base>` to list them. The ledger is a
+  `## Ledger` table in the PR description (kind, a pipe-free fragment of the sentence, reason),
+  and the `check` workflow fails a PR whose removals it does not account for.

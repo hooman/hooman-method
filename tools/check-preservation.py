@@ -19,11 +19,16 @@ With --ledger FILE, each non-blank line of FILE is text that marks an accounted-
 (lost or demoted) when it occurs in it; the exit status is then 1 only for sentences no line
 accounts for. Without it, every lost sentence fails.
 
+With --ledger-from FILE, the ledger is the `## Ledger` table of a Markdown file, such as a pull
+request's description: one row per passage, `| kind | fragment | reason |`, where the fragment is
+pipe-free text taken from the sentence (12 characters or more). The `check` workflow passes the
+PR description this way, so the ledger travels with the change it accounts for.
+
 Limits: it sees removals and demotions only. A sentence added next to a rule can still weaken
 it, so a review of the diff's additions stays necessary.
 
 Usage:
-    tools/check-preservation.py BASE [--head REV] [--ledger FILE]
+    tools/check-preservation.py BASE [--head REV] [--ledger FILE] [--ledger-from FILE]
 
 BASE and REV are git revisions. Without --head, the working tree is compared. Read-only: it
 runs `git ls-tree` and `git show` and writes nothing. Exit 0 when nothing is lost, 1 when
@@ -112,11 +117,30 @@ def sentences(text: str) -> list[str]:
     return found
 
 
+def ledger_rows(markdown: str) -> list[str]:
+    """Fragments from the second cell of each row of the `## Ledger` table."""
+    rows, inside = [], False
+    for line in markdown.splitlines():
+        if line.startswith("## "):
+            inside = line.strip() == "## Ledger"
+            continue
+        if not inside or not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 3 or set(cells[1]) <= set("-: ") or cells[1].lower() == "fragment":
+            continue
+        fragment = " ".join(cells[1].split())
+        if len(fragment) >= 12:
+            rows.append(fragment)
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("base", help="the base revision, e.g. origin/main")
     parser.add_argument("--head", help="compare this committed revision instead of the tree")
     parser.add_argument("--ledger", type=Path, help="lines that account for lost sentences")
+    parser.add_argument("--ledger-from", type=Path, help="a Markdown file with a ## Ledger table")
     args = parser.parse_args()
     try:
         before = files_at(args.base)
@@ -144,6 +168,8 @@ def main() -> int:
     if args.ledger:
         ledger = [line.strip() for line in args.ledger.read_text(encoding="utf-8").splitlines()]
         ledger = [line for line in ledger if line]
+    if args.ledger_from:
+        ledger += ledger_rows(args.ledger_from.read_text(encoding="utf-8"))
     open_items = 0
     for kind, path, sentence in found:
         accounted = any(entry in sentence for entry in ledger)

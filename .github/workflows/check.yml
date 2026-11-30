@@ -6,6 +6,8 @@ name: check
 
 on:
   pull_request:
+    # edited: the preservation ledger lives in the PR description and can change there.
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
   workflow_call:
@@ -19,8 +21,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The merge commit and its first parent, the base the merge would change.
+          fetch-depth: 2
       - name: Document checks
         run: python3 tools/check-docs.py
+      - name: Preservation check against the PR's ledger (subst.4)
+        if: github.event_name == 'pull_request'
+        env:
+          # Untrusted text: passed through the environment, never interpolated into the script.
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          python3 tools/check-preservation.py HEAD^1 --ledger-from "$RUNNER_TEMP/pr-body.md"
       - name: Pack every skill
         run: python3 tools/package-skill.py --out dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
