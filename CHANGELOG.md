@@ -18,7 +18,7 @@ Fixes from a chat-side review of `v1.3.0` (audit addendum 2026-11-29, A-29 to A-
 
 ### Added
 - **`check-docs.py` gate:** a reference's header trigger must equal its routing row.
-- **`check-preservation.py --ledger-from`:** reads the `## Ledger` table of a PR description. The `check` workflow runs it on every PR, and re-runs it when the description is edited; subst.4 says where the ledger lives.
+- **`check-preservation.py --ledger-from`:** reads the `## Ledger` table of a PR description; each row needs a kind and a reason and must account for exactly one removal. The `check` workflow runs it on every PR from the event file, and re-runs it when the description is edited; subst.4 says where the ledger lives.
 
 ## [1.3.0] - 2026-11-29
 

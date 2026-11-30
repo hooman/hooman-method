@@ -82,6 +82,7 @@ def cited(body: str) -> set[str]:
 
 # Every reference the skill carries must be routed from SKILL.md, or no agent loads it.
 REFERENCES_DIR = "skills/hooman-assistant/references"
+VERSION_LINE = re.compile(r"^v\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)")
 PACKED_REFERENCES = ["hooman-contract.md"]
 
 LINK_RE = re.compile(r"\]\((?!https?://|mailto:|#)([^)#\s]+)")
@@ -170,10 +171,12 @@ def check_references_routed(errors: list[str]) -> None:
         # The routing row is the trigger's one wording: a reference's header says "load when
         # <trigger> (<ids>)" with the same trigger, or the two drift apart unseen (2026-11-29
         # review: the review stance loaded nothing by the table, though headers named it).
+        # The packed contract is the principal's document and has no such header.
         if (ROOT / routed).exists():
-            header = " ".join(text(routed).split("\n\n")[1].split())
+            stamp = next(p for p in text(routed).split("\n\n") if VERSION_LINE.match(p))
+            header = " ".join(stamp.split())
             said = re.search(r"load when (.+?)(?: \(|\.$)", header)
-            row_trigger = " ".join(match.group(1).split()).rsplit(" (", 1)[0]
+            row_trigger = " ".join(match.group(1).split()).split(" (", 1)[0]
             if not said:
                 errors.append(f"{routed}: header has no 'load when' trigger")
             elif said.group(1) != row_trigger:

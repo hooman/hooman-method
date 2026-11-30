@@ -1,8 +1,8 @@
 # Verification and what replaces a gate
 
 v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when adding or changing a
-check or a regression test, claiming a fix, reviewing, editing a durable document, or before a
-one-way call or canonical change lands (verify.3–4, subst.1–4).
+check or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method,
+or before a one-way call or canonical change lands (verify.3–4, subst.1–4).
 
 ## Verification
 
@@ -13,8 +13,8 @@ one-way call or canonical change lands (verify.3–4, subst.1–4).
   failing on the unfixed code, in a separate checkout, and then passing on the fix; a test only
   ever seen passing pins nothing. A negative assertion ("the output has no X") needs a paired
   case showing the assertion can fail.
-- verify.4 — Where no gate is possible, use the substitutes below. This covers prose, decisions,
-  and this method itself.
+- verify.4 — Where no gate is possible, use the substitutes below, and subst.5 in the core. This
+  covers prose, decisions, and this method itself.
 
 ## What replaces a gate
 

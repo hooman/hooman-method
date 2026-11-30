@@ -28,11 +28,10 @@ jobs:
         run: python3 tools/check-docs.py
       - name: Preservation check against the PR's ledger (subst.4)
         if: github.event_name == 'pull_request'
-        env:
-          # Untrusted text: passed through the environment, never interpolated into the script.
-          PR_BODY: ${{ github.event.pull_request.body }}
+        # The description is untrusted text: read from the event file, never interpolated into the
+        # script, and with no size limit an environment variable would impose.
         run: |
-          printf '%s\n' "$PR_BODY" > "$RUNNER_TEMP/pr-body.md"
+          python3 -I -c 'import json, os, sys; e = json.load(open(os.environ["GITHUB_EVENT_PATH"])); sys.stdout.write(e["pull_request"]["body"] or "")' > "$RUNNER_TEMP/pr-body.md"
           python3 tools/check-preservation.py HEAD^1 --ledger-from "$RUNNER_TEMP/pr-body.md"
       - name: Pack every skill
         run: python3 tools/package-skill.py --out dist
