@@ -8,6 +8,15 @@ workflow requires an entry headed `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-11-29
+
+Freeze-baseline patch release before migrating two older consumer repositories and starting the Heddle pilot (D-2026-11-29i). No rule changes in `SKILL.md`, `references/`, or `hooman-contract.md`.
+
+### Fixed
+- **`tools/check-preservation.py`:** skips the leading mutable `**Next action:**` paragraph of `roadmap/*.md` in both base and target (rewritten at every checkpoint and close per `records.2`), while keeping the rest of each roadmap (decisions, milestones) checked and preventing a next-action rewrite from shielding a removed durable sentence.
+- **`coding-conventions/swift/swift-conventions.md`:** cleared the stale "pending question Q3" note (Q3 was decided on 2026-11-28) and updated its header date.
+- **`roadmap/reboot.md`:** updated the stale next-action line after `v1.4.0` merged and released, and recorded the `v1.4.1` freeze baseline (`D-2026-11-29i`); parked the agent-visible below-threshold off-ramp in `.claude/backlog.md` under T4 / `evolve.1`.
+
 ## [1.4.0] - 2026-11-29
 
 Fixes from a chat-side review of `v1.3.0` (audit addendum 2026-11-29, A-29 to A-33), and the principal's answers to its questions Q11 to Q14 (D-2026-11-29d to g).

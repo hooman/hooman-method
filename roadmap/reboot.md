@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal reviews draft PR #14 (v1.4.0: fixes from the 2026-11-29 chat-side review of v1.3.0, and the calls on its Q11 to Q14), merges it, and releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.4.0`. Then install `hooman-assistant` v1.4.0 from the release asset on each machine, and run the first pilot in the Heddle workspace (multi-repository, upstream contract); friction there promotes the matching findings line in `.claude/backlog.md` (D-2026-11-29b). If not yet done, also remove the skills installed only for the 2026-11-29 evaluation (carried from the line before; unverified). v1.3.0 is the current release (PR #12, merged and released 2026-11-29). PR #13 is obsolete; the install and pilot it named come after this release, above.
+**Next action:** the principal reviews and merges draft PR #15, releases `v1.4.1` (`gh workflow run release.yml -R hooman/hooman-method -f version=1.4.1`), and installs it on each machine as the freeze baseline for migrating two older consumer repositories and starting the Heddle pilot; take further method edits only from pilot friction (evolve.1, D-2026-11-29b, D-2026-11-29i).
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -195,6 +195,18 @@ A-29 to A-36 and its decisions):
   expected friction are accepted ("accepted").
 
 Note: subst.5 is back in the core (A-31), so the revision above no longer says where it lives.
+
+**Calls, principal, 2026-11-29, for PR #15 (`v1.4.1` freeze baseline; T2 noted under contract.1 as a third release the same day, cleared to freeze the baseline for two older consumer repositories):**
+
+- D-2026-11-29i: **Freeze baseline (`v1.4.1` patch):** the principal asked to *"prepare the stable
+  for a while release"* (*"This is the review that is intended to help freeze further changes"*) and
+  selected three calls in session: (1) `v1.4.1` patch with fixes and records only, parking the
+  below-threshold off-ramp in `.claude/backlog.md` under T4 / `evolve.1` so `SKILL.md` rules stay
+  frozen; (2) keep `roadmap/*.md` checked in `tools/check-preservation.py` while skipping its
+  leading `**Next action:**` paragraph; (3) frame the next action as the freeze baseline for
+  migrating two older consumer repositories and starting the Heddle pilot, with further method edits
+  only from pilot friction. *Exact implementation and wording staged in draft PR #15, confirmed on
+  merge.*
 
 The other work observed 2026-11-29, described generically: a family of repositories with one
 upstream contract and paired PRs; an analysis project whose data files are the records and whose

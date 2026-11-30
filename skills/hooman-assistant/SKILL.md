@@ -5,7 +5,7 @@ description: Operating rules for an AI agent working in a project governed by th
 
 # Hooman Method: agent rules
 
-v1.4.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
+v1.4.1 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
 projects. Knowledge vaults are not covered yet. Budget: 120 lines; detail goes to a reference,
 routed below.
 

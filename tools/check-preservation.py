@@ -9,7 +9,10 @@ lost must match a row in the change's preservation ledger: deleted or edited, wi
 Paragraphs are joined before splitting, because the documents are hard-wrapped and a moved
 line that re-wraps would otherwise look lost. Headings, table rules, code fences and blank
 lines are not counted, and neither are revision stamps (`vX.Y.Z (YYYY-MM-DD) ...`), which every
-release changes. A sentence from another document does not count as kept merely because the
+release changes, nor the leading `**Next action:**` paragraph of `roadmap/*.md` (stripped from
+both base and target, because `records.2` rewrites it at every checkpoint and close while the
+rest of each roadmap stays checked and a mutable next-action line must not shield a removed
+durable sentence). A sentence from another document does not count as kept merely because the
 README quotes it.
 
 A sentence that left the skill's core (`SKILL.md`) but survives in a reference is reported as
@@ -66,6 +69,7 @@ DOCUMENTS = (
 CORE = "skills/hooman-assistant/SKILL.md"
 QUOTING = {"README.md"}
 STAMP = re.compile(r"^v\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)")
+NEXT_ACTION = re.compile(r"^\*\*Next action:\*\*")
 SKIP_LINE = re.compile(r"^\s*(#|```|\|?\s*:?-{3,}|$)")
 SENTENCE_END = re.compile(r"(?<=[.;!?])\s+(?=[A-Z`*(\"“])")
 ITEM_START = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
@@ -91,6 +95,34 @@ def files_at(rev: str | None) -> dict[str, str]:
         return {p: (ROOT / p).read_text(encoding="utf-8") for p in paths if (ROOT / p).is_file()}
     paths = selected(git("ls-tree", "-r", "--name-only", rev).splitlines())
     return {p: git("show", f"{rev}:{p}") for p in paths}
+
+
+def strip_next_action(text: str) -> str:
+    """Drop a roadmap track's leading `**Next action:**` paragraph (proj.2), and nothing else."""
+    out: list[str] = []
+    state = "seek"  # seek -> drop | done
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if state == "seek":
+            if not stripped or stripped.startswith("#"):
+                out.append(line)
+                continue
+            if NEXT_ACTION.match(stripped):
+                state = "drop"
+                continue
+            state = "done"
+        elif state == "drop":
+            if (
+                not stripped
+                or SKIP_LINE.match(line)
+                or ITEM_START.match(line)
+                or stripped.startswith("|")
+            ):
+                state = "done"
+            else:
+                continue
+        out.append(line)
+    return "\n".join(out)
 
 
 def sentences(text: str) -> list[str]:
@@ -164,6 +196,12 @@ def main() -> int:
     except RuntimeError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
+
+    def durable(path: str, text: str) -> str:
+        return strip_next_action(text) if path.startswith("roadmap/") else text
+
+    before = {p: durable(p, t) for p, t in before.items()}
+    after = {p: durable(p, t) for p, t in after.items()}
 
     def flat(paths) -> str:
         return " ".join(" ".join(after[p].split()) for p in paths)
