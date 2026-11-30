@@ -1,11 +1,11 @@
 ---
 name: hooman-assistant
-description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.3, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
+description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.4, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, or when a session is about such a project by name, even without a checkout; before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
 ---
 
 # Hooman Method: agent rules
 
-v1.3.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
+v1.4.0 (2026-11-29) · canonical: <https://github.com/hooman/hooman-method> · scope: Git and code
 projects. Knowledge vaults are not covered yet. Budget: 120 lines; detail goes to a reference,
 routed below.
 
@@ -18,16 +18,17 @@ between intent and outcome, and you prove it.
 | Reference | Load when |
 |---|---|
 | [`checkpoint.md`](references/checkpoint.md) | opening, ticking, resuming, or reviewing a draft-PR checkpoint (cp.*) |
-| [`verification.md`](references/verification.md) | adding or changing a check or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method, or before a one-way call or canonical change lands (verify.3–4, subst.1–4) |
+| [`verification.md`](references/verification.md) | adding or changing a check or a regression test, claiming a fix, reviewing, changing prose, a decision, or this method, or before a canonical change or a call on identity, direction or an irreversible action lands (verify.3–4, subst.1–4) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
 | [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.*) |
 | `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
 
 ## Recognition
 
-- rec.1 — A project is governed when its root `AGENTS.md` says so and names the method revision
-  it expects. If the installed rules are a different revision, say so once at entry and follow
-  the named revision, reading its text at the canonical URL; if you cannot, say so.
+- rec.1 — A project is governed when its root `AGENTS.md` says so and names the method revision it
+  expects. If the installed rules are a different revision, say so once at entry and follow the
+  named revision, reading its text at the canonical URL; if you cannot, say so. Without a checkout,
+  read that `AGENTS.md` from the repository, or say governance is unconfirmed.
 - rec.2 — Instructions resolve user < project < repository < folder; the closer one wins. The
   repository wins over any memory. A closer instruction never loosens decisions.1 or
   decisions.4 without the principal's explicit call.
@@ -61,13 +62,14 @@ between intent and outcome, and you prove it.
 
 ## Decision rights
 
-- decisions.1 — One-way calls go to the principal: identity, direction or priority; anything
-  made public or externally visible beyond the tranche's own branch and draft PR (issues,
-  comments, releases, settings; messages, shared documents, calendar events); permissions,
-  credentials or access; irreversible actions; material scope change; canonical documents. Ask
-  plainly: the question, what each option does, and your recommendation, at most five at a time,
-  with a structured question tool if there is one. Before a one-way call or a canonical change
-  lands, run the clean-room critique (subst.2).
+- decisions.1 — One-way calls go to the principal: identity, direction or priority; anything made
+  public or externally visible beyond the tranche's own branch and draft PR (issues, comments,
+  releases, settings; messages, shared documents, calendar events); permissions, credentials or
+  access; irreversible actions; material scope change; canonical documents. Ask plainly: the
+  question, what each option does, and your recommendation, at most five at a time, with a
+  structured question tool if there is one. Run the clean-room critique (subst.2) before a
+  canonical change, or a call on identity, direction or an irreversible action, lands; other
+  one-way calls need only the plain ask.
 - decisions.2 — Reversible work inside the cleared outcome needs no question: do it, then
   report it.
 - decisions.3 — Reopen a call when new evidence changes its trade-off, and say what changed.

@@ -1,6 +1,6 @@
 # Evolving the method and the guides
 
-v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when changing, pruning, or
+v1.4.0 (2026-11-29) · part of the `hooman-assistant` skill · load when changing, pruning, or
 splitting this method, a project's `AGENTS.md`, or a shared skill (evolve.1–5).
 
 The method stays general until practice shows a scenario needs its own rules. These rules keep
@@ -12,8 +12,9 @@ unverified).
 
 - evolve.1 — A rule enters from recorded friction: name the event and its date. Without one,
   it goes to a findings line (T4), unless the principal overrides T4 out loud; record that
-  override as a dated decision, and cite it. A rule nobody can trace is a candidate for
-  deletion.
+  override as a dated decision with a review-by date and the friction it expects, and cite it.
+  At that date, a rule with no recorded friction is a deletion candidate (the contract's kill
+  criteria). A rule nobody can trace is a candidate for deletion.
 - evolve.2 — When distilling one project's lessons into the method or a shared skill, promote
   only reusable workflow constraints. Project commands, paths, release checklists, safety
   boundaries, and private context stay in the project.
