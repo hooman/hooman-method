@@ -11,7 +11,7 @@ unverified).
 ## Rules
 
 - evolve.1 — A rule enters from recorded friction: name the event and its date. Without one,
-  it goes to a findings line (T4), unless the principal overrides T4 out loud; record that
+  it goes to a findings line (T4), unless the principal overrides T4 or T5 out loud; record that
   override as a dated decision with a review-by date and the friction it expects, and cite it.
   At that date, a rule with no recorded friction is a deletion candidate (the contract's kill
   criteria). A rule nobody can trace is a candidate for deletion.

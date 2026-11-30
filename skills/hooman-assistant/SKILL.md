@@ -1,6 +1,6 @@
 ---
 name: hooman-assistant
-description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.4, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, or when a session is about such a project by name, even without a checkout; before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
+description: Operating rules for an AI agent working in a project governed by the Hooman Method (v1.4, Git and code projects). Read when the project's AGENTS.md says it follows the Hooman Method, or when the user names a project that does, even without a checkout. Load it before re-entering the project, planning, delegating or resuming work, opening or reviewing PRs, or touching canonical documents. Do not auto-load for ordinary one-off tasks outside such a project.
 ---
 
 # Hooman Method: agent rules
