@@ -8,6 +8,23 @@ workflow requires an entry headed `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-11-29
+
+Fixes from a chat-side review of `v1.3.0` (audit addendum 2026-11-29, A-29 to A-33), and the principal's answers to its questions Q11 to Q14 (D-2026-11-29d to g).
+
+### Changed
+- **The skill's description** also loads it when the user names a project that follows the method, even without a checkout (Q13). rec.1: without a checkout, read the project's `AGENTS.md` from the repository, or say governance is unconfirmed.
+- **decisions.1 and subst.2:** the clean-room critique runs before a canonical change or a call on identity, direction, permissions, credentials or access, or an irreversible action; other one-way calls, such as an outward message, need only the plain ask (Q11).
+- **evolve.1:** a T4 or T5 override records a review-by date and the friction it expects; with none recorded by then, the rule is a deletion candidate (Q12).
+- **subst.5 is back in the core**, since evolve.4 places what a conversation triggers there; `verification.md` keeps subst.1–4.
+- **subst.5 labels** regain **inferred**, a judgement from what was inspected. v1.2's three labels had dropped it.
+- **proj.5:** a drafted guarded patch lives in the tranche's draft PR description, never only on this machine; the merge guard is "where installed".
+- **Reference triggers:** the routing table's wording is the trigger, and each header repeats it. The review stance now loads `checkpoint.md` and `verification.md`.
+
+### Added
+- **`check-docs.py` gate:** a reference's header trigger must equal its routing row.
+- **`check-preservation.py --ledger-from`:** reads the `## Ledger` table of a PR description; each row needs a kind and a reason and must account for exactly one removal. The `check` workflow runs it on every PR from the event file, and re-runs it when the description is edited; subst.4 says where the ledger lives.
+
 ## [1.3.0] - 2026-11-29
 
 One skill, with its detail in references the core routes to by trigger, rules for how the method changes, and gates that keep a split honest. Several rules come from evaluating tw93's Waza skills (MIT, revision unverified), installed only for that evaluation. evolve.* and the preservation tool have no recorded friction and rest on the principal's override of T4 and T5 (2026-11-29). Rules for work beyond one code repository, and review rules, went to findings lines until a pilot produces friction.

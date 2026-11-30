@@ -186,3 +186,46 @@ The principal answered every question in three batches.
 | Q10 | Generic outward actions join decisions.1's examples | decisions.1 |
 
 To keep `SKILL.md` within its 120 lines, subst.5's "say what you inspected and what you inferred" became the three evidence labels, which carry the same distinction.
+
+## Addendum 2026-11-29: a chat-side review of `v1.3.0`
+
+After `v1.3.0` was installed, the principal asked the same chat session to review it. It read the installed skill (byte-identical to the tag), ran `check-docs.py`, `package-skill.py --check`, and `check-preservation.py` against `v1.1.1` and `v1.2.0`. Fixes are in PR #14.
+
+- **A-29 — subst.5 lost the inspected/inferred distinction.** fixed in #14.
+  - **Inspected:** `check-preservation.py v1.1.1` reports "say what you inspected and what you inferred" lost. The labels that replaced it (verified, primary source, unverified) classify checking and source type; a judgement has none. `spec.md:104` still requires inspected, inferred and unverified (subst.3).
+  - **Correction:** the note above, that the three labels "carry the same distinction", is wrong (records.3). The fix adds **inferred**.
+- **A-30 — The v1.3 split has no ledger, and the preservation check was not a gate.** fixed going forward in #14; where the ledger lives is question Q14.
+  - **Inspected:** against `v1.2.0` the tool reports 18 sentences not in a ledger; on reading, all are benign (stamps, the old README, roadmap and References lines, moved subst.* rules). `check.yml` did not run the tool.
+  - **Fix:** `--ledger-from` reads a `## Ledger` table in the PR description, and the `check` workflow runs it on pull requests. Each row must account for exactly one removal. The tool still cannot see revision-stamp paragraphs (reference headers), so their rewrites are ledgered by hand. The v1.3 split is not backfilled.
+- **A-31 — evolve.4 contradicted the split.** fixed in #14.
+  - **Inspected:** evolve.4 puts in the core what a conversation triggers without reading a file; subst.5 (stating an external fact) had moved to a reference.
+  - **Fix:** subst.5 is back in the core, verbatim before rewording. The roadmap's 2026-11-29 revision ("Only verify.3–4 and subst.* left it") stays as written; a later roadmap entry records that subst.5 returned.
+- **A-32 — Reference headers and routing rows named different triggers.** fixed in #14.
+  - **Inspected:** by the table, the review stance loaded no reference, though two headers named reviewing.
+  - **Fix:** one wording per trigger; `check-docs.py` fails when a header differs from its row.
+- **A-33 — proj.5 kept a drafted patch only on this machine.** fixed in #14.
+  - **Inspected:** "kept outside tracked files" conflicts with records.2; proj.5 also still stated that a merge guard exists (A-28).
+  - **Fix:** the patch lives in the tranche's draft PR description; "Where installed".
+- **A-34 — decisions.1 now asks for a clean-room critique before every outward message.** question Q11.
+- **A-35 — A T4 or T5 override never expires.** question Q12.
+- **A-36 — Q8 cannot unblock itself.** question Q13, reopening Q8 under decisions.3.
+
+**A fourth batch of questions:**
+
+11. **Q11 — Scope of the critique.** v1.2 added messages, shared documents and calendar events to decisions.1's outward actions; v1.3 requires subst.2 before any one-way call lands. Together that is a critique agent before every email. Options: (a) limit subst.2 to direction, identity, irreversible actions and canonical changes; outward messages need only the plain ask; (b) keep it. Recommendation: (a). A rule that heavy gets skipped, and skipping teaches skipping.
+12. **Q12 — Overrides with an expiry.** evolve.1 lets the principal override T4 out loud. Options: (a) every override records a review-by date and the friction it expects (subst.1 applied to the method); with none recorded by then, the rule is a deletion candidate under the kill criteria; (b) keep overrides open-ended. Recommendation: (a), first for the 2026-11-29 override (evolve.*, `check-preservation.py`), reviewed with the harness on 2027-02-21.
+13. **Q13 — Reopen Q8: the description trigger.** What changed: friction from sessions without Git cannot be recorded by sessions where the skill never loads, so Q8's pilot condition cannot open from chat. The description is metadata and costs no line budget. Options: (a) also load for sessions about a governed project by name; (b) keep Q8 as decided and accept that chat-side friction reaches the method only through the principal's own notes. Recommendation: (a).
+14. **Q14 — Where the ledger lives.** Options: (a) the PR description, which travels with the change but is not versioned in git and can be edited after merge; (b) a committed file per change. The check runs on pull requests only, so a direct push to `main` skips it either way. Recommendation: (a); (b) if an edit after merge ever matters.
+
+## Decisions, 2026-11-29
+
+The principal, on PR #14: "I agree with all recommendations."
+
+| Q | Decision | Where it lands |
+|---|---|---|
+| Q11 | (a) The critique runs before a canonical change or a call on identity, direction, permissions, credentials or access, or an irreversible action; other one-way calls need only the plain ask | decisions.1, subst.2 |
+| Q12 | (a) Every T4 or T5 override carries a review-by date and the friction it expects; the 2026-11-29 override is reviewed on 2027-02-21 | evolve.1; roadmap D-2026-11-29e |
+| Q13 | (a) Q8 reopened: the skill also loads for a session about a governed project by name | the skill's description; rec.1 |
+| Q14 | (a) The ledger stays in the PR description | — |
+
+Confirmations, the same day: permissions, credentials or access stay among the calls the critique covers; rec.1's reading of `AGENTS.md` without a checkout stays; v1.4.0 and D-2026-11-29e's expected friction are accepted (roadmap D-2026-11-29h).

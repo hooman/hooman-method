@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal reviews draft PR #12 (v1.3.0, branch `method/v1.3-references`: one skill with routed references, evolve rules, preservation and id gates), merges it, then releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.3.0` and removes the skills installed only for the 2026-11-29 evaluation. v1.2.0 is the current release (PR #11, merged 2026-11-28).
+**Next action:** the principal reviews draft PR #14 (v1.4.0: fixes from the 2026-11-29 chat-side review of v1.3.0, and the calls on its Q11 to Q14), merges it, and releases with `gh workflow run release.yml -R hooman/hooman-method -f version=1.4.0`. Then install `hooman-assistant` v1.4.0 from the release asset on each machine, and run the first pilot in the Heddle workspace (multi-repository, upstream contract); friction there promotes the matching findings line in `.claude/backlog.md` (D-2026-11-29b). If not yet done, also remove the skills installed only for the 2026-11-29 evaluation (carried from the line before; unverified). v1.3.0 is the current release (PR #12, merged and released 2026-11-29). PR #13 is obsolete; the install and pilot it named come after this release, above.
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -173,6 +173,28 @@ and to stay useful for their other kinds of work until a scenario grows its own 
   drafts are in the v1.3.0 PR's history.
 - D-2026-11-29c: **Governance precedence** in a project an employer or co-owners govern **stays
   open**, with a floor: rec.2 never lets a closer instruction loosen decisions.1 or decisions.4.
+
+**Calls, principal, 2026-11-29, on PR #14** (the chat-side review of v1.3.0; audit addendum
+A-29 to A-36 and its decisions):
+
+- D-2026-11-29d: **The clean-room critique** runs before a canonical change or a call on identity,
+  direction, permissions, credentials or access, or an irreversible action; other one-way calls
+  need only the plain ask (Q11, with D-2026-11-29h).
+- D-2026-11-29e: **Overrides carry a review-by date** (Q12). D-2026-11-29a is reviewed on
+  2027-02-21, with the harness decision; with no friction recorded by then, evolve.1–5 and the
+  ledger check are deletion candidates. *The friction it expects, proposed by the agent and accepted
+  by the principal (D-2026-11-29h):* a prune, split or long edit of a durable document whose lost
+  constraint the ledger check catches, or a scenario that earns its own reference under evolve.5.
+- D-2026-11-29f: **Q8 reopened** (decisions.3): the skill also loads when the principal names a
+  governed project, even without a checkout, so friction from sessions without Git can be
+  recorded (Q13).
+- D-2026-11-29g: **The ledger stays in the PR description** (Q14).
+- D-2026-11-29h: **Confirmations on PR #14:** permissions, credentials or access stay among the
+  calls the critique covers ("You are correct. Add them back."); rec.1's reading of `AGENTS.md`
+  without a checkout stays ("OK, keep it."); v1.4.0, its changelog date and D-2026-11-29e's
+  expected friction are accepted ("accepted").
+
+Note: subst.5 is back in the core (A-31), so the revision above no longer says where it lives.
 
 The other work observed 2026-11-29, described generically: a family of repositories with one
 upstream contract and paired PRs; an analysis project whose data files are the records and whose

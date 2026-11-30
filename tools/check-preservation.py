@@ -19,11 +19,18 @@ With --ledger FILE, each non-blank line of FILE is text that marks an accounted-
 (lost or demoted) when it occurs in it; the exit status is then 1 only for sentences no line
 accounts for. Without it, every lost sentence fails.
 
+With --ledger-from FILE, the ledger is the `## Ledger` table of a Markdown file, such as a pull
+request's description: one row per passage, `| kind | fragment | reason |`, where the fragment is
+pipe-free text taken from the sentence (12 characters or more), and kind is keep, move, edit or
+delete. Each row must account for exactly one removal: a row that matches several, or none, fails.
+Rows inside code fences are ignored. The `check` workflow passes the PR description this way, so
+the ledger travels with the change it accounts for.
+
 Limits: it sees removals and demotions only. A sentence added next to a rule can still weaken
 it, so a review of the diff's additions stays necessary.
 
 Usage:
-    tools/check-preservation.py BASE [--head REV] [--ledger FILE]
+    tools/check-preservation.py BASE [--head REV] [--ledger FILE] [--ledger-from FILE]
 
 BASE and REV are git revisions. Without --head, the working tree is compared. Read-only: it
 runs `git ls-tree` and `git show` and writes nothing. Exit 0 when nothing is lost, 1 when
@@ -112,11 +119,44 @@ def sentences(text: str) -> list[str]:
     return found
 
 
+KINDS = {"keep", "move", "edit", "delete"}
+
+
+def ledger_rows(markdown: str, errors: list[str]) -> list[str]:
+    """Fragments from the `## Ledger` table: `| kind | fragment | reason |` (evolve.3)."""
+    rows, inside, fenced = [], False, False
+    for line in markdown.splitlines():
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        if line.startswith("## "):
+            inside = line.strip() == "## Ledger"
+            continue
+        if not inside or not line.lstrip().startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 3 or set(cells[1]) <= set("-: ") or cells[0].lower() == "kind":
+            continue
+        fragment = " ".join(cells[1].split())
+        if cells[0].lower() not in KINDS:
+            errors.append(f"ledger row '{fragment}': kind '{cells[0]}' is not one of {sorted(KINDS)}")
+        elif len(fragment) < 12:
+            errors.append(f"ledger row '{fragment}': fragment shorter than 12 characters")
+        elif not cells[2]:
+            errors.append(f"ledger row '{fragment}': no reason")
+        else:
+            rows.append(fragment)
+    return rows
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("base", help="the base revision, e.g. origin/main")
     parser.add_argument("--head", help="compare this committed revision instead of the tree")
     parser.add_argument("--ledger", type=Path, help="lines that account for lost sentences")
+    parser.add_argument("--ledger-from", type=Path, help="a Markdown file with a ## Ledger table")
     args = parser.parse_args()
     try:
         before = files_at(args.base)
@@ -144,18 +184,31 @@ def main() -> int:
     if args.ledger:
         ledger = [line.strip() for line in args.ledger.read_text(encoding="utf-8").splitlines()]
         ledger = [line for line in ledger if line]
+    row_errors: list[str] = []
+    table: list[str] = []
+    if args.ledger_from:
+        table = ledger_rows(args.ledger_from.read_text(encoding="utf-8"), row_errors)
+        ledger += table
     open_items = 0
     for kind, path, sentence in found:
         accounted = any(entry in sentence for entry in ledger)
         open_items += not accounted
         mark = " (ledger)" if accounted else ""
         print(f"{kind}{mark} {path}: {sentence}")
+    # A table row accounts for exactly one removal: a fragment that matches several could absorb
+    # an unrelated loss, and one that matches none is a stale row (2026-11-29 critique).
+    for fragment in table:
+        hits = sum(fragment in sentence for _, _, sentence in found)
+        if hits != 1:
+            row_errors.append(f"ledger row '{fragment}' accounts for {hits} removals, not 1")
+    for error in row_errors:
+        print(f"LEDGER {error}")
     lost = sum(kind == "LOST" for kind, _, _ in found)
     print(
         f"{lost} lost, {len(found) - lost} demoted across {len(before)} document(s) at "
         f"{args.base}; {open_items} not in a ledger"
     )
-    return 1 if open_items else 0
+    return 1 if open_items or row_errors else 0
 
 
 if __name__ == "__main__":
