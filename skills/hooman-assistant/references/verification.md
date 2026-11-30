@@ -2,7 +2,7 @@
 
 v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when adding or changing a
 check, claiming a fix, reviewing, or changing prose, a decision, or this method (verify.3–4,
-subst.1–5).
+subst.1–4).
 
 ## Verification
 
@@ -27,5 +27,3 @@ subst.1–5).
 - subst.4 — **Preservation check:** diff a long edit to a durable document against what must not
   change. Every sentence the edit removed must match a row in the change's ledger (evolve.3);
   the method's repository has `tools/check-preservation.py <base>` to list them.
-- subst.5 — **Provenance:** external facts carry a source and a date. Label each material claim
-  verified (with tool and date), primary source, or unverified.

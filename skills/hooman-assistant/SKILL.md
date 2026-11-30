@@ -18,7 +18,7 @@ between intent and outcome, and you prove it.
 | Reference | Load when |
 |---|---|
 | [`checkpoint.md`](references/checkpoint.md) | opening, ticking, or resuming a draft-PR checkpoint (cp.*) |
-| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands; stating an external fact (verify.3–4, subst.*) |
+| [`verification.md`](references/verification.md) | about to add a check or a regression test; before a one-way call or canonical change lands (verify.3–4, subst.1–4) |
 | [`project.md`](references/project.md) | setting up or realigning a governed project (proj.*) |
 | [`evolve.md`](references/evolve.md) | changing, pruning, or splitting this method, a project guide, or a shared skill (evolve.*) |
 | `hooman-contract.md` (packed into `references/`) | the principal's behaviour may match a standing trigger (contract.1) |
@@ -99,6 +99,8 @@ between intent and outcome, and you prove it.
   enforces it, or says that it is unenforced. Claim a result only from output seen in this
   session; otherwise say it comes from reading, or name the earlier run you reuse.
 - verify.2 — A recurring mistake becomes a gate, not a paragraph.
+- subst.5 — **Provenance:** external facts carry a source and a date. Label each material claim
+  verified (with tool and date), primary source, or unverified.
 
 ## Context boundaries
 
