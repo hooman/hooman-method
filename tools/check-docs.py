@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the small invariants that keep the Hooman docs lean (v1.3)."""
+"""Check the small invariants that keep the Hooman docs lean (v1.4)."""
 
 from __future__ import annotations
 

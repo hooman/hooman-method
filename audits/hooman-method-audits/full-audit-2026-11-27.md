@@ -199,7 +199,7 @@ After `v1.3.0` was installed, the principal asked the same chat session to revie
   - **Fix:** `--ledger-from` reads a `## Ledger` table in the PR description, and the `check` workflow runs it on pull requests. Each row must account for exactly one removal. The tool still cannot see revision-stamp paragraphs (reference headers), so their rewrites are ledgered by hand. The v1.3 split is not backfilled.
 - **A-31 — evolve.4 contradicted the split.** fixed in #14.
   - **Inspected:** evolve.4 puts in the core what a conversation triggers without reading a file; subst.5 (stating an external fact) had moved to a reference.
-  - **Fix:** subst.5 is back in the core, verbatim before rewording. `roadmap/reboot.md` line 148 ("Only verify.3–4 and subst.* left it") is now stale; not edited, since PR #13 changes the roadmap.
+  - **Fix:** subst.5 is back in the core, verbatim before rewording. The roadmap's 2026-11-29 revision ("Only verify.3–4 and subst.* left it") stays as written; a later roadmap entry records that subst.5 returned.
 - **A-32 — Reference headers and routing rows named different triggers.** fixed in #14.
   - **Inspected:** by the table, the review stance loaded no reference, though two headers named reviewing.
   - **Fix:** one wording per trigger; `check-docs.py` fails when a header differs from its row.
@@ -216,3 +216,14 @@ After `v1.3.0` was installed, the principal asked the same chat session to revie
 12. **Q12 — Overrides with an expiry.** evolve.1 lets the principal override T4 out loud. Options: (a) every override records a review-by date and the friction it expects (subst.1 applied to the method); with none recorded by then, the rule is a deletion candidate under the kill criteria; (b) keep overrides open-ended. Recommendation: (a), first for the 2026-11-29 override (evolve.*, `check-preservation.py`), reviewed with the harness on 2027-02-21.
 13. **Q13 — Reopen Q8: the description trigger.** What changed: friction from sessions without Git cannot be recorded by sessions where the skill never loads, so Q8's pilot condition cannot open from chat. The description is metadata and costs no line budget. Options: (a) also load for sessions about a governed project by name; (b) keep Q8 as decided and accept that chat-side friction reaches the method only through the principal's own notes. Recommendation: (a).
 14. **Q14 — Where the ledger lives.** Options: (a) the PR description, which travels with the change but is not versioned in git and can be edited after merge; (b) a committed file per change. The check runs on pull requests only, so a direct push to `main` skips it either way. Recommendation: (a); (b) if an edit after merge ever matters.
+
+## Decisions, 2026-11-29
+
+The principal, on PR #14: "I agree with all recommendations."
+
+| Q | Decision | Where it lands |
+|---|---|---|
+| Q11 | (a) The critique runs before a canonical change or a call on identity, direction or an irreversible action; other one-way calls need only the plain ask | decisions.1, subst.2 |
+| Q12 | (a) Every T4 or T5 override carries a review-by date and the friction it expects; the 2026-11-29 override is reviewed on 2027-02-21 | evolve.1; roadmap D-2026-11-29e |
+| Q13 | (a) Q8 reopened: the skill also loads for a session about a governed project by name | the skill's description; rec.1 |
+| Q14 | (a) The ledger stays in the PR description | — |

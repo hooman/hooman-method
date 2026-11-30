@@ -1,6 +1,6 @@
 # The draft PR as checkpoint
 
-v1.3.0 (2026-11-29) · part of the `hooman-assistant` skill · load when opening, ticking,
+v1.4.0 (2026-11-29) · part of the `hooman-assistant` skill · load when opening, ticking,
 resuming, or reviewing a draft-PR checkpoint (cp.1–8; tranche.1–5 are in the core).
 
 A tranche is one outcome. Its checkpoint is a **draft pull request**, opened before any code is
