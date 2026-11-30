@@ -9,8 +9,9 @@ lost must match a row in the change's preservation ledger: deleted or edited, wi
 Paragraphs are joined before splitting, because the documents are hard-wrapped and a moved
 line that re-wraps would otherwise look lost. Headings, table rules, code fences and blank
 lines are not counted, and neither are revision stamps (`vX.Y.Z (YYYY-MM-DD) ...`), which every
-release changes. A sentence from another document does not count as kept merely because the
-README quotes it.
+release changes, nor `**Next action:**` paragraphs in `roadmap/*.md`, which `records.2` rewrites
+at every checkpoint and close (the rest of each roadmap stays checked). A sentence from another
+document does not count as kept merely because the README quotes it.
 
 A sentence that left the skill's core (`SKILL.md`) but survives in a reference is reported as
 DEMOTED: it is kept, but loads less often, which a ledger must also justify.
@@ -66,6 +67,7 @@ DOCUMENTS = (
 CORE = "skills/hooman-assistant/SKILL.md"
 QUOTING = {"README.md"}
 STAMP = re.compile(r"^v\d+\.\d+\.\d+ \(\d{4}-\d{2}-\d{2}\)")
+NEXT_ACTION = re.compile(r"^\*\*Next action:\*\*")
 SKIP_LINE = re.compile(r"^\s*(#|```|\|?\s*:?-{3,}|$)")
 SENTENCE_END = re.compile(r"(?<=[.;!?])\s+(?=[A-Z`*(\"“])")
 ITEM_START = re.compile(r"^\s*(?:[-*]|\d+\.)\s+")
@@ -93,7 +95,7 @@ def files_at(rev: str | None) -> dict[str, str]:
     return {p: git("show", f"{rev}:{p}") for p in paths}
 
 
-def sentences(text: str) -> list[str]:
+def sentences(text: str, *, skip_next_action: bool = False) -> list[str]:
     """Normalised sentences: paragraphs and list items joined, then split at sentence ends."""
     blocks: list[list[str]] = []
     in_fence = False
@@ -112,6 +114,8 @@ def sentences(text: str) -> list[str]:
     for block in blocks:
         joined = " ".join(block).strip()
         joined = ITEM_START.sub("", joined)
+        if skip_next_action and NEXT_ACTION.match(joined):
+            continue
         for part in SENTENCE_END.split(joined):
             norm = " ".join(part.split())
             if len(norm) >= 12 and not STAMP.match(norm):
@@ -174,7 +178,7 @@ def main() -> int:
     found: list[tuple[str, str, str]] = []
     for path, text in before.items():
         corpus = everywhere if path in QUOTING else unquoted
-        for sentence in sentences(text):
+        for sentence in sentences(text, skip_next_action=path.startswith("roadmap/")):
             if sentence not in corpus:
                 found.append(("LOST", path, sentence))
             elif path == CORE and sentence not in core_now:
