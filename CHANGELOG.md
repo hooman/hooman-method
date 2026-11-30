@@ -8,6 +8,18 @@ workflow requires an entry headed `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+Fixes from a chat-side review of `v1.3.0` (audit addendum 2026-11-29, A-29 to A-33).
+
+### Changed
+- **subst.5 is back in the core**, since evolve.4 places what a conversation triggers there; `verification.md` keeps subst.1–4.
+- **subst.5 labels** regain **inferred**, a judgement from what was inspected. v1.2's three labels had dropped it.
+- **proj.5:** a drafted guarded patch lives in the tranche's draft PR description, never only on this machine; the merge guard is "where installed".
+- **Reference triggers:** the routing table's wording is the trigger, and each header repeats it. The review stance now loads `checkpoint.md` and `verification.md`.
+
+### Added
+- **`check-docs.py` gate:** a reference's header trigger must equal its routing row.
+- **`check-preservation.py --ledger-from`:** reads the `## Ledger` table of a PR description. The `check` workflow runs it on every PR, and re-runs it when the description is edited; subst.4 says where the ledger lives.
+
 ## [1.3.0] - 2026-11-29
 
 One skill, with its detail in references the core routes to by trigger, rules for how the method changes, and gates that keep a split honest. Several rules come from evaluating tw93's Waza skills (MIT, revision unverified), installed only for that evaluation. evolve.* and the preservation tool have no recorded friction and rest on the principal's override of T4 and T5 (2026-11-29). Rules for work beyond one code repository, and review rules, went to findings lines until a pilot produces friction.
