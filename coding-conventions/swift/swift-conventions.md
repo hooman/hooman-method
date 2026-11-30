@@ -51,7 +51,7 @@ Before writing code, find the **task-type** below and read the linked rules. The
 
 **C — Doc-comment markup** (enforced in review).
 - Follow DocC markup: `///`, then `- Parameters:`, `- Returns:` and `- Throws:`, and the contract callouts (`- Precondition:`, `- Complexity:`, …).
-- Whether those sections are required on every public declaration, or only where they carry something beyond the summary, is a project choice (audit Q3, decided 2026-11-28).
+- Whether those sections are required on every public declaration, or only where they carry something beyond the summary, is a project choice (2026-11-27 audit Q3, decided 2026-11-28).
 - What a comment must say, and the pass that checks it, are in [`comment-standard.md`](comment-standard.md). Findings cite its rule ids (`cm.4`).
 - Uninferable rationale lives in the project's `DECISIONS.md`, never invented.
 

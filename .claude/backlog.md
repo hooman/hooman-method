@@ -26,6 +26,7 @@ friction (T4), parked until a pilot hits the friction. Drafts: the v1.3.0 PR's h
   copy is a stale record (records.3). [open]
 - **Review rounds and finding quality:** at most three review-and-fix rounds per outcome; a
   finding names file, line, trigger, and why guards miss it; a clean review is complete. [open]
+
 - **Agent-visible below-threshold off-ramp:** in a governed repository, `hooman-contract.md`'s
   "Before invoking the method" threshold is read only by the principal, so agents may default to
   full draft-PR ceremony on small informal tasks; parked under T4 / `evolve.1` until a pilot hits

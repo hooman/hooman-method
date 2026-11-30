@@ -9,9 +9,11 @@ lost must match a row in the change's preservation ledger: deleted or edited, wi
 Paragraphs are joined before splitting, because the documents are hard-wrapped and a moved
 line that re-wraps would otherwise look lost. Headings, table rules, code fences and blank
 lines are not counted, and neither are revision stamps (`vX.Y.Z (YYYY-MM-DD) ...`), which every
-release changes, nor `**Next action:**` paragraphs in `roadmap/*.md`, which `records.2` rewrites
-at every checkpoint and close (the rest of each roadmap stays checked). A sentence from another
-document does not count as kept merely because the README quotes it.
+release changes, nor the leading `**Next action:**` paragraph of `roadmap/*.md` (stripped from
+both base and target, because `records.2` rewrites it at every checkpoint and close while the
+rest of each roadmap stays checked and a mutable next-action line must not shield a removed
+durable sentence). A sentence from another document does not count as kept merely because the
+README quotes it.
 
 A sentence that left the skill's core (`SKILL.md`) but survives in a reference is reported as
 DEMOTED: it is kept, but loads less often, which a ledger must also justify.
@@ -95,7 +97,35 @@ def files_at(rev: str | None) -> dict[str, str]:
     return {p: git("show", f"{rev}:{p}") for p in paths}
 
 
-def sentences(text: str, *, skip_next_action: bool = False) -> list[str]:
+def strip_next_action(text: str) -> str:
+    """Drop a roadmap track's leading `**Next action:**` paragraph (proj.2), and nothing else."""
+    out: list[str] = []
+    state = "seek"  # seek -> drop | done
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if state == "seek":
+            if not stripped or stripped.startswith("#"):
+                out.append(line)
+                continue
+            if NEXT_ACTION.match(stripped):
+                state = "drop"
+                continue
+            state = "done"
+        elif state == "drop":
+            if (
+                not stripped
+                or SKIP_LINE.match(line)
+                or ITEM_START.match(line)
+                or stripped.startswith("|")
+            ):
+                state = "done"
+            else:
+                continue
+        out.append(line)
+    return "\n".join(out)
+
+
+def sentences(text: str) -> list[str]:
     """Normalised sentences: paragraphs and list items joined, then split at sentence ends."""
     blocks: list[list[str]] = []
     in_fence = False
@@ -114,8 +144,6 @@ def sentences(text: str, *, skip_next_action: bool = False) -> list[str]:
     for block in blocks:
         joined = " ".join(block).strip()
         joined = ITEM_START.sub("", joined)
-        if skip_next_action and NEXT_ACTION.match(joined):
-            continue
         for part in SENTENCE_END.split(joined):
             norm = " ".join(part.split())
             if len(norm) >= 12 and not STAMP.match(norm):
@@ -169,6 +197,12 @@ def main() -> int:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
 
+    def durable(path: str, text: str) -> str:
+        return strip_next_action(text) if path.startswith("roadmap/") else text
+
+    before = {p: durable(p, t) for p, t in before.items()}
+    after = {p: durable(p, t) for p, t in after.items()}
+
     def flat(paths) -> str:
         return " ".join(" ".join(after[p].split()) for p in paths)
 
@@ -178,7 +212,7 @@ def main() -> int:
     found: list[tuple[str, str, str]] = []
     for path, text in before.items():
         corpus = everywhere if path in QUOTING else unquoted
-        for sentence in sentences(text, skip_next_action=path.startswith("roadmap/")):
+        for sentence in sentences(text):
             if sentence not in corpus:
                 found.append(("LOST", path, sentence))
             elif path == CORE and sentence not in core_now:
