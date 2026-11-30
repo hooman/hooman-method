@@ -100,7 +100,8 @@ between intent and outcome, and you prove it.
   session; otherwise say it comes from reading, or name the earlier run you reuse.
 - verify.2 — A recurring mistake becomes a gate, not a paragraph.
 - subst.5 — **Provenance:** external facts carry a source and a date. Label each material claim
-  verified (with tool and date), primary source, or unverified.
+  verified (with tool and date), primary source, inferred (a judgement from what you inspected),
+  or unverified.
 
 ## Context boundaries
 
