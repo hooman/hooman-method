@@ -8,6 +8,10 @@ workflow requires an entry headed `## [X.Y.Z] - YYYY-MM-DD`.
 
 ## [Unreleased]
 
+### Added
+- **A second skill, `carry-through`,** for work outside a governed project (D-2026-12-27a): standing requests, what to settle before the first change, what "finished" means, and how to prove it. Each rule names the event behind it, in the HexFiend overhaul of 2026-12-26/27. It carries the stamp `v1.5.0`; `hooman-assistant` gets the same one when that is released.
+- **`check-docs.py`** checks the new skill's budget (90 lines) and its rule ids, `carry.*`.
+
 ## [1.4.1] - 2026-11-29
 
 Freeze-baseline patch release before migrating two older consumer repositories and starting the Heddle pilot (D-2026-11-29i). No rule changes in `SKILL.md`, `references/`, or `hooman-contract.md`.
