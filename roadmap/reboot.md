@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal decides on the draft PR for the `carry-through` skill (D-2026-12-27a, proposed); then migrates the two older consumer repositories on the `v1.4.1` baseline, released 2026-11-29, and starts the Heddle pilot. Take further method edits only from recorded friction (evolve.1, D-2026-11-29b, D-2026-11-29i).
+**Next action:** the principal decides on the draft PR for the `carry-through` skill (D-2026-12-27a, proposed); then migrates the two older consumer repositories on the `v1.4.1` baseline, released 2026-11-29, and starts the Heddle pilot. Take further method edits only from pilot friction (evolve.1, D-2026-11-29b, D-2026-11-29i).
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -216,6 +216,10 @@ Note: subst.5 is back in the core (A-31), so the revision above no longer says w
   ran without the method on purpose: 36 messages from the principal, of which 10 steered. It is not one of the pilots of
   D-2026-11-29b, and it is one session, so evolve.5's "recur across sessions" is not met; merging is the override. Review by
   2027-03-27: a rule that no second project needed by then is a deletion candidate.
+  This overrides D-2026-11-29b and D-2026-11-29i for this skill only; the freeze otherwise stands. Expected friction: a second
+  ungoverned project where the principal must approve routine steps, or add "finished" rows after work began. A clean-room critique
+  (subst.2, 2026-12-27) said "merge after changes"; its six blocking findings are applied. Its alternative is to park this in
+  `.claude/backlog.md`.
 
 The other work observed 2026-11-29, described generically: a family of repositories with one
 upstream contract and paired PRs; an analysis project whose data files are the records and whose
