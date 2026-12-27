@@ -1,6 +1,6 @@
 # Hooman reboot
 
-**Next action:** the principal reviews and merges draft PR #15, releases `v1.4.1` (`gh workflow run release.yml -R hooman/hooman-method -f version=1.4.1`), and installs it on each machine as the freeze baseline for migrating two older consumer repositories and starting the Heddle pilot; take further method edits only from pilot friction (evolve.1, D-2026-11-29b, D-2026-11-29i).
+**Next action:** the principal decides on the draft PR for the `carry-through` skill (D-2026-12-27a, proposed); then migrates the two older consumer repositories on the `v1.4.1` baseline, released 2026-11-29, and starts the Heddle pilot. Take further method edits only from recorded friction (evolve.1, D-2026-11-29b, D-2026-11-29i).
 
 **Dated decision: 2027-02-21. Revive or archive `hooman-harness`** (principal, 2026-11-21). Revive it only if a pilot hit friction it would fix; otherwise archive the repository. Dropped v0.8.1 rule groups: none restored for now; each returns on first friction (see the [traceability table](../session-starters/hooman-method-reboot-2026-08-03/v1.0-traceability-2026-11-21.md)).
 
@@ -207,6 +207,15 @@ Note: subst.5 is back in the core (A-31), so the revision above no longer says w
   migrating two older consumer repositories and starting the Heddle pilot, with further method edits
   only from pilot friction. *Exact implementation and wording staged in draft PR #15, confirmed on
   merge.*
+
+**Call, proposed 2026-12-27, takes effect only if the principal merges it:**
+
+- D-2026-12-27a: **A second skill, `carry-through`,** for work outside a governed project. The principal asked *"what we can do
+  to maximize the autonomy of the coding agent so that it would need less steering and oversight to accomplish the level of
+  quality that I expect"* and chose *"Merge and propose skill"*. The friction is the HexFiend overhaul of 2026-12-26/27, which
+  ran without the method on purpose: 36 messages from the principal, of which 10 steered. It is not one of the pilots of
+  D-2026-11-29b, and it is one session, so evolve.5's "recur across sessions" is not met; merging is the override. Review by
+  2027-03-27: a rule that no second project needed by then is a deletion candidate.
 
 The other work observed 2026-11-29, described generically: a family of repositories with one
 upstream contract and paired PRs; an analysis project whose data files are the records and whose
