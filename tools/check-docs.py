@@ -16,6 +16,7 @@ PROJECT = "skills/hooman-assistant/references/project.md"
 VERIFICATION = "skills/hooman-assistant/references/verification.md"
 EVOLVE = "skills/hooman-assistant/references/evolve.md"
 COMMENTS = "coding-conventions/swift/comment-standard.md"
+CARRY = "skills/carry-through/SKILL.md"
 
 # The core loads whenever the skill does; detail goes to a reference (evolve.4), so the
 # core's budget never grows past v1.2's 120. References load on their trigger and get a page each.
@@ -27,6 +28,7 @@ LINE_BUDGETS = {
     VERIFICATION: 70,
     EVOLVE: 70,
     COMMENTS: 110,
+    CARRY: 90,
 }
 
 # Rule ids must be unique within a file and across files.
@@ -38,6 +40,7 @@ RULE_FILES = {
     EVOLVE: r"^-\s+(evolve\.\d+)\s+—",
     PROJECT: r"^-\s+(proj\.\d+)\s+—",
     COMMENTS: r"^-\s+((?:cm|ca|cr)\.\d+)\s+—",
+    CARRY: r"^-\s+(carry\.\d+)\s+—",
 }
 
 # The checkpoint template is load-bearing: a resuming agent relies on these fields.
@@ -66,7 +69,7 @@ CITED_GLOBS = ["skills/**/*.md", "design-stance/**/*.md", "coding-conventions/**
 # trigger such as `T4`. Wildcards such as `cp.*` name a family and are not checked.
 CITE_RE = re.compile(
     r"(?<![\w.])(?:((?:rec|records|entry|stance|decisions|contract|tranche|verify|subst|context"
-    r"|cp|proj|review|evolve|shape)\.)(\d+)(?:[–-](\d+))?|(T\d+))\b"
+    r"|cp|proj|review|evolve|shape|carry)\.)(\d+)(?:[–-](\d+))?|(T\d+))\b"
 )
 
 
