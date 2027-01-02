@@ -30,6 +30,8 @@ enough durable structure for the work to survive interruption, delegation, and r
     shape of a governed project.
   - [`references/evolve.md`](skills/hooman-assistant/references/evolve.md): how the method and
     project guides change, prune, and split.
+- [`skills/carry-through/SKILL.md`](skills/carry-through/SKILL.md): how far an agent goes without
+  asking, and what "finished" means, in projects that do not follow the method.
 - [`hooman-contract.md`](hooman-contract.md): the principal's contract with themselves. Agents
   read only its standing triggers. The `.skill` file carries it as `references/hooman-contract.md`.
 - [`design-stance/`](design-stance/) and [`coding-conventions/`](coding-conventions/): design
